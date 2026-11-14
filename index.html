@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RubbleRun — first in, and cheap enough to lose</title>
+<meta name="description" content="RubbleRun is a 3.6 kg four-wheeled rescue robot with active five-link suspension. It fits through gaps a person cannot, holds its body level over rubble, finds people with on-board AI and carries 3 kg of supplies to them.">
+<meta name="theme-color" content="#080A0D">
+<meta property="og:title" content="RubbleRun — first in, and cheap enough to lose">
+<meta property="og:description" content="A 3.6 kg rescue robot with active five-link suspension, on-board victim detection and a 3 kg payload.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23FF6B2C'/%3E%3Crect x='9' y='11' width='14' height='3' rx='1.5' fill='%23080A0D'/%3E%3Crect x='9' y='18' width='14' height='3' rx='1.5' fill='%23080A0D'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+
+<div class="progress"></div>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="#top">
+      <span class="mark"></span>
+      RubbleRun <small>Rescue Robotics</small>
+    </a>
+    <nav>
+      <a href="#problem">Problem</a>
+      <a href="#product">Robot</a>
+      <a href="#demo">How it moves</a>
+      <a href="#evidence">Evidence</a>
+      <a href="#team">Team</a>
+    </nav>
+    <a class="cta" href="#contact">Contact</a>
+  </div>
+</header>
+
+<!-- ------------------------------------------------------------------ hero -->
+<section class="hero" id="top">
+  <div class="wrap">
+    <div class="hero-copy">
+      <span class="eyebrow"><i></i>Conrad Challenge 2026–2027</span>
+      <h1>First in.<br>Last to fail.<br><em>Cheap enough to lose.</em></h1>
+      <p class="lede">
+        RubbleRun is a 3.6 kg four-wheeled robot with active five-link suspension.
+        It fits through gaps a person cannot enter, keeps its body level across
+        rubble, finds people with on-board detection, and carries 3 kg of supplies
+        to them.
+      </p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#demo">See it move
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+        <a class="btn btn-ghost" href="#evidence">The measured evidence</a>
+      </div>
+    </div>
+    <div class="hero-photo reveal">
+      <img src="img/hero-3q.jpg" alt="The RubbleRun prototype on a wooden bench, front legs extended" width="1024" height="768">
+      <span class="tag">Prototype · 3.6 kg</span>
+    </div>
+  </div>
+</section>
+
+<div class="specstrip">
+  <div class="wrap">
+    <div class="spec"><b>3.6 kg</b><span>all-up mass</span></div>
+    <div class="spec"><b>310 mm</b><span>width across the legs</span></div>
+    <div class="spec"><b>3 kg</b><span>payload delivered</span></div>
+    <div class="spec"><b>85.3%</b><span>detection at 1–5 m</span></div>
+  </div>
+</div>
+
+<!-- --------------------------------------------------------------- problem -->
+<section class="pad" id="problem">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <p class="kicker">The problem</p>
+      <h2>Seventy-two hours, and most of them spent looking.</h2>
+      <p class="body">
+        After a building comes down, the people who survive are usually in the
+        gaps the collapse leaves behind. Those gaps are too small for a rescuer,
+        too dark for a camera on a pole, and too many for a dog team to cover
+        quickly. The search itself is what eats the clock.
+      </p>
+    </div>
+    <div class="cards3">
+      <div class="card reveal">
+        <div class="num">01</div>
+        <h3>Too small to enter</h3>
+        <p>A collapse leaves voids a few tens of centimetres high. A rescuer in
+        protective kit cannot get into them, so the search stops at the surface.</p>
+      </div>
+      <div class="card reveal d1">
+        <div class="num">02</div>
+        <h3>Too much ground</h3>
+        <p>One block can hold dozens of voids. Checking each by hand takes hours
+        per site, and the first 72 hours decide most of the outcome.</p>
+      </div>
+      <div class="card reveal d2">
+        <div class="num">03</div>
+        <h3>Found is not reached</h3>
+        <p>Even when someone is located, water and first aid still have to be
+        carried in, which means waiting for a route to open.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- --------------------------------------------------------------- product -->
+<section class="pad" id="product" style="background:var(--bg-2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+  <div class="wrap split">
+    <div class="reveal">
+      <img src="img/side.jpg" alt="Side view of the prototype showing the four suspension legs" width="1024" height="768">
+    </div>
+    <div class="reveal d1">
+      <p class="kicker">The robot</p>
+      <h2>One leg per wheel, and each leg has two motors.</h2>
+      <p class="body">
+        Every wheel hangs from a closed five-bar linkage: the chassis acts as the
+        fixed link, two 50 mm cranks are driven by servos 60 mm apart, and two
+        105 mm couplers meet at the axle. Because the loop must close, the axle
+        can only sit between 55 mm and 155 mm from a servo axis. That limit comes
+        from the metal, so the working envelope is known before the software does
+        anything.
+      </p>
+      <ul class="speclist">
+        <li><span>Chassis</span><b>475 × 250 mm</b></li>
+        <li><span>Width, legs included</span><b>310 mm</b></li>
+        <li><span>Mass, no payload</span><b>3.6 kg</b></li>
+        <li><span>Payload</span><b>3 kg</b></li>
+        <li><span>Ride height</span><b>100–180 mm</b></li>
+        <li><span>Axle reach, either axis</span><b>55–155 mm</b></li>
+        <li><span>Drive</span><b>8 bus servos + 4 CAN wheels</b></li>
+        <li><span>Sensing</span><b>IMU, camera, GPS, sound</b></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ------------------------------------------------------------------ demo -->
+<section class="pad demo" id="demo">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <p class="kicker">How it moves</p>
+      <h2>Three motions, drawn from the real geometry.</h2>
+      <p class="body">
+        The animation below solves the same linkage equations as the robot, at
+        the same link lengths. Nothing here is a render: the crank angles produce
+        the wheel position, not the other way round.
+      </p>
+    </div>
+    <div class="demo-grid">
+      <div class="reveal">
+        <div class="canvas-card">
+          <div class="demo-bar">
+            <button class="pill on" data-mode="height">Ride height</button>
+            <button class="pill" data-mode="swing">Fore and aft</button>
+            <button class="pill" data-mode="ground">Uneven ground</button>
+          </div>
+          <canvas id="leg"></canvas>
+          <div class="readout">
+            <div><span id="ro-la">Ride height</span><b id="ro-a">180<em>mm</em></b></div>
+            <div><span id="ro-lb">Crank, from vertical</span><b id="ro-b">21<em>deg</em></b></div>
+          </div>
+        </div>
+      </div>
+      <div class="reveal d1">
+        <h3>Ride height</h3>
+        <p class="body">
+          Turning both cranks outward lowers the chassis. The full working range
+          is 100 mm to 180 mm measured from the servo axis to the ground, and the
+          wheel stays on the leg centre line the whole way, so it does not scrub
+          sideways against a wall.
+        </p>
+        <h3 style="margin-top:30px">Fore and aft</h3>
+        <p class="body">
+          Offsetting the two cranks swings the axle along the chassis instead of
+          lifting it, which is how a wheel is placed around an obstacle. The
+          motion trades a little height for position, about 16 mm over the full
+          swing.
+        </p>
+        <h3 style="margin-top:30px">Uneven ground</h3>
+        <p class="body">
+          This is the point of the whole mechanism. The floor rises and falls, and
+          each leg extends or retracts so its wheel stays on the ground while the
+          body stays level. A tilt sensor feeds the error, and the controller
+          turns it into a height for each corner roughly every 35 ms.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- -------------------------------------------------------------- evidence -->
+<section class="pad" id="evidence">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <p class="kicker">Evidence</p>
+      <h2>What the trials actually measured.</h2>
+      <p class="body">
+        Four sets of tests on the finished prototype: four slope angles, three
+        obstacle passes, 300 detection attempts and eight buzzer distances. The
+        numbers below are reported in the accompanying paper, not projections.
+      </p>
+    </div>
+    <div class="evidence">
+      <div class="stat reveal">
+        <b><span data-count="0.64" data-dec="2">0</span><em>deg</em></b>
+        <p>Largest mean pitch error from 5 to 20 degrees of slope, so the body stayed near its reference attitude.</p>
+      </div>
+      <div class="stat reveal d1">
+        <b><span data-count="101.1" data-dec="1">0</span><em>deg</em></b>
+        <p>Pitch excursion the suspension absorbed on the wooden obstacle course, 63 percent above the steepest slope.</p>
+      </div>
+      <div class="stat reveal d2">
+        <b><span data-count="85.3" data-dec="1">0</span><em>%</em></b>
+        <p>Effective detection at 1 to 5 m, against 44.0 percent at 10 to 20 m, which sets the working search band.</p>
+      </div>
+      <div class="stat reveal d3">
+        <b><span data-count="55.2" data-dec="1">0</span><em>dB</em></b>
+        <p>Alarm level still clearly audible at 20 m, so a survivor can be found by sound when the camera fails.</p>
+      </div>
+    </div>
+    <p class="foot-note reveal">
+      Slope records: four runs at nominal 5, 10, 15 and 20 degrees. Obstacle
+      records: three out-and-back passes over layered wooden panels. Detection:
+      300 attempts across six distances and five target counts. Buzzer: eight
+      distances in a quiet room, 55.2 dB at the 20 m endpoint.
+    </p>
+  </div>
+</section>
+
+<!-- --------------------------------------------------------------- gallery -->
+<section class="pad" id="gallery" style="background:var(--bg-2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <p class="kicker">The build</p>
+      <h2>Printed, wired, and driven.</h2>
+      <p class="body">
+        The prototype is a printed frame around a machined chassis plate, with
+        eight bus servos driving the legs and four independent wheel motors on a
+        separate bus.
+      </p>
+    </div>
+    <div class="grid-gallery">
+      <div class="shot span3 reveal"><img src="img/three-quarter.jpg" alt="Three-quarter view of the prototype" loading="lazy"></div>
+      <div class="shot span3 reveal d1"><img src="img/above.jpg" alt="High three-quarter view showing the printed cage" loading="lazy"></div>
+      <div class="shot span2 reveal"><img src="img/side-low.jpg" alt="Low side view with the legs extended" loading="lazy"></div>
+      <div class="shot span2 reveal d1"><img src="img/above-left.jpg" alt="View from the left showing the electronics bay" loading="lazy"></div>
+      <div class="shot span2 reveal d2"><img src="img/leg-detail.jpg" alt="Close-up of one leg and its wheel" loading="lazy"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ------------------------------------------------------------------ team -->
+<section class="pad" id="team">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <p class="kicker">The team</p>
+      <h2>Five people, one machine.</h2>
+      <p class="body">
+        RubbleRun is built by a student team entering the Conrad Challenge. Design,
+        fabrication, firmware and testing were carried out in school.
+      </p>
+    </div>
+    <div class="team">
+      <div class="member reveal">
+        <div class="avatar">AY</div>
+        <b>Andy Yoshizawa</b>
+        <span>Founder and CEO</span>
+        <div class="role-pending">—</div>
+      </div>
+      <div class="member reveal d1">
+        <div class="avatar">SZ</div>
+        <b>Selina Zhang</b>
+        <span>Founding team</span>
+        <div class="role-pending">role to be assigned</div>
+      </div>
+      <div class="member reveal d2">
+        <div class="avatar">BH</div>
+        <b>Bella Huang</b>
+        <span>Founding team</span>
+        <div class="role-pending">role to be assigned</div>
+      </div>
+      <div class="member reveal d3">
+        <div class="avatar">MF</div>
+        <b>Macario Feng</b>
+        <span>Founding team</span>
+        <div class="role-pending">role to be assigned</div>
+      </div>
+      <div class="member reveal d3">
+        <div class="avatar">ZZ</div>
+        <b>Zayan Zhou</b>
+        <span>Founding team</span>
+        <div class="role-pending">role to be assigned</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- --------------------------------------------------------------- contact -->
+<section class="pad contact" id="contact">
+  <div class="wrap contact-grid">
+    <div class="reveal">
+      <p class="kicker">Contact</p>
+      <h2>Ask us anything about it.</h2>
+      <p class="body">
+        We are happy to walk through the geometry, the control loop or the test
+        data in detail, and to demonstrate the robot moving.
+      </p>
+      <a class="btn btn-primary" href="mailto:team@example.com" style="margin-top:8px">team@example.com</a>
+    </div>
+    <ul class="kv reveal d1">
+      <li><span>Company</span><b>RubbleRun</b></li>
+      <li><span>Category</span><b>Safety &amp; Security</b></li>
+      <li><span>Entry</span><b>Conrad Challenge 2026–2027</b></li>
+      <li><span>Prototype</span><b>Built and driven</b></li>
+      <li><span>Paper</span><b>Four experimental studies</b></li>
+    </ul>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 RubbleRun. Student project.</span>
+    <span>Photographs of the working prototype, unretouched.</span>
+  </div>
+</footer>
+
+<div class="lightbox">
+  <button class="close" aria-label="Close">×</button>
+  <img src="" alt="">
+</div>
+
+<script src="js/leg.js"></script>
+<script src="js/site.js"></script>
+</body>
+</html>
