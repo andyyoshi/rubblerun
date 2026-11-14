@@ -247,6 +247,9 @@ footer .wrap{display:flex; justify-content:space-between; gap:24px; flex-wrap:wr
 @media (max-width:620px){
   body{font-size:16px}
   .wrap{padding:0 20px}
+  .brand small{display:none}
+  .nav .wrap{gap:12px}
+  .nav .cta{padding:8px 14px;font-size:13px}
   .pad{padding:78px 0}
   .cards3,.evidence,.team{grid-template-columns:1fr}
   .grid-gallery{grid-template-columns:repeat(2,1fr)}
