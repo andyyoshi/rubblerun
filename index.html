@@ -3,334 +3,1334 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>RubbleRun — first in, and cheap enough to lose</title>
-<meta name="description" content="RubbleRun is a 3.6 kg four-wheeled rescue robot with active five-link suspension. It fits through gaps a person cannot, holds its body level over rubble, finds people with on-board AI and carries 3 kg of supplies to them.">
-<meta name="theme-color" content="#080A0D">
-<meta property="og:title" content="RubbleRun — first in, and cheap enough to lose">
-<meta property="og:description" content="A 3.6 kg rescue robot with active five-link suspension, on-board victim detection and a 3 kg payload.">
-<meta property="og:type" content="website">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23FF6B2C'/%3E%3Crect x='9' y='11' width='14' height='3' rx='1.5' fill='%23080A0D'/%3E%3Crect x='9' y='18' width='14' height='3' rx='1.5' fill='%23080A0D'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="css/site.css">
+<title>RubbleRun rescue scout</title>
+<meta name="claude:search" content="Team website for RubbleRun, a small wheel-leg rescue robot built to reach survivors in the last 10 meters of a building collapse. Visitors read the team's story, play with an interactive model of the five-bar leg and self-leveling body, compare it with other rescue tools in charts, size a fleet with a price calculator, and send a pilot, demo or pre-order request. Black page set in huge headlight-orange capitals with small mono labels and thin orange rules, full orange bands for the key numbers and the request form, and one white workshop section for the brand.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE serious and hopeful rescue-tech, short plain sentences, never hype
+   IDEA one light in the dark: the page is void black and everything that speaks is the robot's headlight orange
+   COLOUR void black ground, headlight orange for display type, rules, controls and RubbleRun's own data, workshop white for reading text;
+          whole regions turn orange (key numbers, request form, closing) and the brand section is the one white workshop room
+   CHARTS RubbleRun in headlight orange, every other item in concrete grey; dashed or hollow marks are design targets
+   TYPE Archivo 800 capitals for display, Archivo for text, DM Mono for labels, data and sources
+   SHAPE no cards or panels: thin orange rules, square corners, one round thing (the headlight dot on every button)
+   MOTION one animation: the robot drives into the gap and its beam comes on */
+:root{color-scheme:dark;--bg:#0f1113;--ink:#f3f2ee;--or:#ff6a13;--dim:#aeaba6;--line:rgba(255,106,19,.3);--tint:rgba(255,106,19,.12);--tint2:rgba(255,106,19,.26);--grey:#8a9198;--on:rgba(15,17,19,.8);--onl:rgba(15,17,19,.32);--mute:var(--dim);--d:'Archivo',system-ui,sans-serif;--m:'DM Mono',ui-monospace,SFMono-Regular,Menlo,monospace}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth;scroll-padding-top:60px;scrollbar-color:var(--or) var(--bg);scrollbar-width:thin}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.55 var(--d);overflow-x:clip;-webkit-font-smoothing:antialiased}
+::selection{background:var(--or);color:var(--bg)}
+h1,h2,h3{font-family:var(--d);margin:0;text-wrap:balance}
+h1,h2{font-weight:800;line-height:.9;letter-spacing:-.04em;text-transform:uppercase;color:var(--or)}
+h2{font-size:clamp(34px,5.8vw,84px);margin-bottom:clamp(20px,2.6vw,36px);max-width:20ch}
+h3{font-size:20px;font-weight:700;letter-spacing:-.015em;line-height:1.2}
+h3.sec{font-size:clamp(24px,2.8vw,38px);font-weight:800;letter-spacing:-.03em;line-height:1.05;margin-top:clamp(56px,7vw,104px);max-width:26ch}
+p{margin:0 0 12px}
+a{color:var(--or);text-decoration-thickness:1px;text-underline-offset:3px}
+strong{font-weight:700}
+.band{padding:clamp(64px,9vw,140px) max(4vw,16px)}
+section.band{border-top:1px solid var(--line)}
+.in{max-width:1360px;margin:0 auto}
+.in>p{max-width:75ch}
+.lede{font-size:clamp(18px,1.55vw,22px);line-height:1.42;max-width:58ch;margin-bottom:0}
+.lede+p{margin-top:18px}
+.or{color:var(--or)}
+.mute{color:var(--dim)}
+.small{font-size:14px;color:var(--dim)}
+.scroll{overflow-x:auto}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+:focus-visible{outline:2px solid var(--or);outline-offset:3px}
+
+/* ---- nav ---- */
+nav{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .in{display:flex;align-items:center;gap:20px;padding:0 max(4vw,16px);max-width:none;height:52px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--or);font:800 19px/1 var(--d);letter-spacing:-.035em;flex:none}
+.brand svg{width:26px;height:26px}
+nav .links{position:relative;display:flex;gap:3px;margin-left:auto;overflow-x:auto;scrollbar-width:none}
+nav .links::-webkit-scrollbar{display:none}
+nav .links a{position:relative;z-index:0;flex:none;display:flex;align-items:center;height:44px;padding:0 10px;font:500 11.5px/1 var(--m);text-transform:uppercase;letter-spacing:.03em;color:var(--or);text-decoration:none;outline-offset:-6px}
+nav .links a::before{content:"";position:absolute;inset:9px 0;z-index:-1;background:var(--tint);border-radius:2px;transition:background-color .2s}
+nav .links a:hover::before{background:var(--tint2)}
+nav .links a[aria-current]{color:var(--bg)}
+nav .links a[aria-current]::before{background:var(--or)}
+
+/* ---- hero ---- */
+.hero{position:relative;overflow:hidden;display:flex;flex-direction:column}
+.hero svg.scene{order:2;display:block;width:100%;height:340px;margin-top:clamp(4px,1.5vw,20px)}
+.hero .copy{position:relative;padding:clamp(28px,5.5vh,72px) max(4vw,16px) 0;max-width:calc(1360px + 2*max(4vw,16px));width:100%;margin:0 auto}
+.hero h1{font-size:clamp(44px,9.4vw,136px);line-height:.86}
+.hrow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px clamp(28px,5vw,80px);margin-top:clamp(22px,3vw,44px);align-items:start}
+.meta{font:500 12px/1.5 var(--m);text-transform:uppercase;letter-spacing:.03em;color:var(--or);margin:4px 0 0}
+.hrow div>p{font-size:clamp(17px,1.5vw,20px);line-height:1.45;max-width:46ch;margin:0}
+.cta{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}
+.btn{display:inline-flex;align-items:center;gap:14px;min-height:46px;padding:0 16px;border:0;border-radius:2px;font:500 12.5px/1 var(--m);text-transform:uppercase;letter-spacing:.03em;text-decoration:none;color:var(--or);background:var(--tint);cursor:pointer;transition:background-color .2s,color .2s}
+.btn::after{content:"";width:7px;height:7px;border-radius:50%;background:currentColor;flex:none}
+.btn:hover{background:var(--tint2)}
+.btn.p{background:var(--or);color:var(--bg)}
+.btn.p:hover{background:var(--ink)}
+.btn[disabled]{opacity:.55;cursor:progress}
+
+/* ---- orange regions: key numbers, request sheet, closing ---- */
+.stats,.sheet,.closer{background:var(--or);color:var(--bg)}
+.stats ::selection,.sheet ::selection,.closer ::selection{background:var(--bg);color:var(--or)}
+.stats :focus-visible,.sheet :focus-visible,.closer :focus-visible{outline-color:var(--bg)}
+.stats .band{padding-block:clamp(26px,3.6vw,52px)}
+.stats .in{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.stat{padding-left:clamp(12px,1.6vw,24px);border-left:1px solid var(--onl)}
+.stat:first-child{padding-left:0;border-left:0}
+.stat b{display:block;font:800 clamp(38px,5.8vw,88px)/.9 var(--d);letter-spacing:-.04em;white-space:nowrap}
+.stat span{display:block;margin-top:12px;font:500 12px/1.4 var(--m);text-transform:uppercase;letter-spacing:.02em;max-width:26ch;padding-right:10px}
+
+/* ---- shared pieces ---- */
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,80px);align-items:start}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:32px 28px;margin-top:36px}
+.card{border-top:1px solid var(--line);padding-top:16px}
+.card h3{margin-bottom:8px}
+.card p{color:var(--dim);margin:0;font-size:15.5px}
+.mvv{display:grid;gap:28px}
+.mvv .card b{display:block;color:var(--or);font:500 12px var(--m);text-transform:uppercase;letter-spacing:.03em;margin-bottom:10px}
+.mvv .card p{color:var(--ink);font-size:clamp(19px,1.7vw,24px);line-height:1.3;font-weight:500;letter-spacing:-.01em}
+.mvv .card p.vals{font-size:16px;line-height:1.55;font-weight:400;letter-spacing:0;color:var(--dim)}
+.mvv .card p.vals strong{color:var(--ink)}
+
+/* ---- interactive model ---- */
+.lab{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(24px,3.4vw,56px);margin-top:clamp(36px,4.4vw,64px);align-items:stretch}
+.stage{border:1px solid var(--line);padding:12px;display:flex;flex-direction:column}
+.stage svg{width:100%;height:auto;display:block;flex:1}
+.readout{display:flex;flex-wrap:wrap;gap:6px 20px;padding:10px 6px 2px;font:500 12px/1.4 var(--m);text-transform:uppercase;letter-spacing:.02em;color:var(--dim)}
+.readout b{color:var(--ink);font-weight:500;font-variant-numeric:tabular-nums}
+.readout .or{color:var(--or)}
+.ctrl{display:grid;align-content:start}
+.ctrl>*{border-top:1px solid var(--line);padding:16px 0 20px}
+.ctrl>p{padding-bottom:0}
+.ctrl label,.flbl,.clbl{display:flex;justify-content:space-between;gap:12px;font-weight:600;font-size:15px;margin-bottom:8px}
+.ctrl label span,.flbl span{font:500 13px/1.6 var(--m);color:var(--or);font-variant-numeric:tabular-nums;white-space:nowrap}
+input[type=range]{width:100%;height:44px;background:transparent;-webkit-appearance:none;appearance:none;margin:0;cursor:pointer;display:block}
+input[type=range]::-webkit-slider-runnable-track{height:2px;background:var(--line)}
+input[type=range]::-moz-range-track{height:2px;background:var(--line)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;border-radius:50%;background:var(--or);margin-top:-9px;border:0}
+input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:var(--or);border:0}
+input[type=range]:hover::-webkit-slider-thumb{background:var(--ink)}
+input[type=range]:hover::-moz-range-thumb{background:var(--ink)}
+.seg{display:flex;flex-wrap:wrap;gap:4px}
+.seg button{flex:1 1 auto;min-height:44px;padding:0 14px;border:0;border-radius:2px;background:var(--tint);color:var(--or);font:500 12px/1 var(--m);text-transform:uppercase;letter-spacing:.03em;cursor:pointer;transition:background-color .2s}
+.seg button:hover{background:var(--tint2)}
+.seg button[aria-pressed=true]{background:var(--or);color:var(--bg)}
+.feat{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px 28px;margin-top:clamp(40px,5vw,72px)}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px 28px;margin-top:clamp(36px,4.4vw,64px)}
+.step{border-top:1px solid var(--line)}
+.step svg{display:block;width:100%;height:auto}
+.step div{padding-top:16px}
+.step p{color:var(--dim);font-size:15.5px;margin:6px 0 0}
+
+/* ---- tables ---- */
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{padding:13px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{font:500 11.5px/1.4 var(--m);text-transform:uppercase;letter-spacing:.03em;color:var(--or)}
+td.n{text-align:right;white-space:nowrap;font:400 13.5px/1.7 var(--m);font-variant-numeric:tabular-nums}
+tr.us td{background:var(--tint)}
+tr.us td strong{color:var(--or)}
+.y{font-weight:600}.no{color:var(--dim)}
+.tablewrap{margin-top:18px}
+.units{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end;margin-top:18px}
+.units svg{height:58px;width:auto}
+.vs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;margin-top:22px}
+.vs .card b{font:800 clamp(38px,5.4vw,76px)/1 var(--d);letter-spacing:-.04em;display:block;margin-top:4px}
+.vs .card .small{font:500 12px var(--m);text-transform:uppercase;letter-spacing:.03em}
+.vs .spot{color:var(--grey)}
+.big{font:800 clamp(34px,4.2vw,60px)/1 var(--d);letter-spacing:-.04em;display:block;white-space:nowrap;margin-bottom:10px}
+.honest{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px 28px;margin-top:24px}
+
+/* ---- the white workshop room: brand ---- */
+.paper{background:var(--ink);color:var(--bg);--line:rgba(15,17,19,.28);--dim:#4a4d50}
+.paper h2{color:var(--bg)}
+.paper ::selection{background:var(--bg);color:var(--ink)}
+.paper :focus-visible{outline-color:var(--bg)}
+.logos{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:0;margin-top:clamp(36px,4.4vw,64px)}
+.logo-tile{padding:clamp(22px,3vw,40px);display:flex;align-items:center;gap:18px;min-height:220px}
+.logo-tile.d{background:var(--bg);color:var(--ink)}
+.logo-tile.l{background:var(--or);color:var(--bg)}
+.logo-tile svg{width:clamp(64px,9vw,104px);height:auto;flex:none}
+.logo-tile .wm{font:800 clamp(30px,4.6vw,64px)/1 var(--d);letter-spacing:-.04em}
+.logo-tile.d .wm{color:var(--or)}
+.logo-tile .tg{font:500 12px var(--m);text-transform:uppercase;letter-spacing:.03em;margin-top:10px}
+.sw{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));margin-top:20px}
+.sw i{display:block;height:clamp(80px,11vw,150px);box-shadow:inset 0 0 0 1px rgba(15,17,19,.14)}
+.sw p{margin:0;padding:10px 10px 0 0;font:400 12px/1.45 var(--m);text-transform:uppercase}
+.sw p b{display:block;font:700 15px/1.3 var(--d);text-transform:none}
+.spec,.voice{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px 28px;margin-top:clamp(40px,5vw,72px)}
+.spec .aa{font:800 clamp(72px,10vw,136px)/.9 var(--d);letter-spacing:-.04em}
+.spec .aa.mono{font-family:var(--m);font-weight:500;letter-spacing:-.06em}
+.voice ul{margin:8px 0 0;padding-left:18px;font-size:15.5px;color:var(--dim)}
+
+/* ---- team ---- */
+.team{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:clamp(36px,4.4vw,64px)}
+.ph{border:1px dashed var(--line);padding:22px}
+.ph .av{width:56px;height:56px;border-radius:50%;border:1px dashed var(--or);margin-bottom:16px;display:grid;place-items:center;color:var(--or);font:500 18px var(--m)}
+.ph p{color:var(--dim);font-size:15.5px;margin:4px 0 0}
+.note{display:inline-block;margin-top:20px;font:500 12px/1.5 var(--m);background:var(--tint);color:var(--or);padding:7px 10px;border-radius:2px}
+
+/* ---- closing and footer ---- */
+.closer h2{color:var(--bg);font-size:clamp(40px,7.6vw,124px);line-height:.86;max-width:15ch}
+.closer .lede{font-weight:500}
+.closer .btn,.sheet .btn{background:rgba(15,17,19,.13);color:var(--bg)}
+.closer .btn:hover,.sheet .btn:hover{background:rgba(15,17,19,.26)}
+.closer .btn.p,.sheet .btn.p{background:var(--bg);color:var(--or)}
+.closer .btn.p:hover,.sheet .btn.p:hover{background:#000;color:var(--ink)}
+footer{overflow:hidden;padding:28px max(4vw,16px) 0}
+footer .in{display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-between;font:500 12px/1.5 var(--m);text-transform:uppercase;letter-spacing:.03em;color:var(--or)}
+footer .in a{text-decoration:none}
+footer .in a:hover{text-decoration:underline}
+.giant{font:800 17.9vw/.74 var(--d);letter-spacing:-.05em;color:var(--or);white-space:nowrap;text-align:center;margin:clamp(28px,5vw,72px) 0 0;user-select:none}
+
+/* ---- infographics ---- */
+.figs{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:48px clamp(28px,4.4vw,72px);margin-top:clamp(48px,6vw,88px)}
+.figs.eq{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.fig{margin:0;border-top:1px solid var(--line);padding-top:18px;container-type:inline-size;display:flex;flex-direction:column}
+.fig h3{max-width:32ch}
+.fig .sub{font-size:14.5px;color:var(--dim);margin:6px 0 0;max-width:62ch}
+.plot{margin-top:20px}
+.plot svg{display:block;width:100%;height:auto;overflow:visible}
+.plot.fill{flex:1;min-height:310px;position:relative}
+.plot.fill svg{position:absolute;inset:0;height:100%}
+.plot text{font:500 12px var(--d);fill:var(--dim)}
+.plot text.v{fill:var(--ink);font-weight:600}
+.plot text.s{font-size:11px}
+.src{font:400 11.5px/1.55 var(--m);color:var(--dim);margin:auto 0 0;max-width:86ch}
+.src::before{content:"";display:block;height:18px}
+[data-tip]{cursor:default}
+.plot [data-tip]:focus-visible{outline:2px solid var(--or);outline-offset:1px}
+#tip{position:fixed;z-index:50;left:0;top:0;max-width:260px;padding:8px 11px;border-radius:2px;background:var(--or);color:var(--bg);font:500 12px/1.4 var(--m);box-shadow:0 8px 22px rgba(0,0,0,.5);pointer-events:none}
+#tip b{display:block;font:800 17px/1.15 var(--d);letter-spacing:-.02em}
+.qnum{font:800 clamp(56px,19cqw,116px)/.9 var(--d);letter-spacing:-.04em;display:block;margin-top:20px}
+.dots{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:6px;margin-top:18px;max-width:280px}
+.dots i{aspect-ratio:1;border-radius:50%;background:var(--ink)}
+.hb{display:grid;gap:10px;margin-top:20px}
+.hb .r{display:grid;grid-template-columns:9.5em minmax(0,1fr) 4.4em;gap:10px;align-items:center;font-size:14px}
+.hb .t{display:block;height:12px}
+.hb .t i{display:block;height:12px;min-width:2px;border-radius:0 2px 2px 0;background:var(--grey)}
+.hb .us .t i{background:var(--or)}
+.hb .tg .t i{background:var(--tint);border:1.5px dashed var(--or);border-left:0}
+.hb .r:hover .t i{filter:brightness(1.2)}
+.hb b{text-align:right;font:500 13px/1.3 var(--m);font-variant-numeric:tabular-nums;white-space:nowrap}
+.hb .us span,.hb .us b{color:var(--or);font-weight:600}
+@container (max-width:520px){.hb .r{grid-template-columns:minmax(0,1fr) auto;row-gap:3px}.hb .r b{grid-row:1;grid-column:2}.hb .t{grid-column:1/-1}}
+.jobs{margin-top:10px}
+.jobs th,.jobs td{padding:9px 8px;vertical-align:middle}
+.jobs thead th{text-align:center}
+.jobs thead th:first-child{text-align:left}
+.jobs td{text-align:center;width:22%}
+.jobs th[scope=row]{color:var(--ink);font:500 15px/1.3 var(--d);text-transform:none;letter-spacing:0}
+.jobs th[scope=row] span{display:flex;align-items:center;gap:12px}
+.jobs .ic{width:40px;height:24px;flex:none;color:var(--grey);fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+.jobs .g{width:24px;height:24px;color:var(--grey);display:inline-block;vertical-align:middle}
+.jobs tr.us .g,.jobs tr.us .ic,.jobs tr.us th[scope=row]{color:var(--or)}
+.jobs tr.us th[scope=row]{background:var(--tint);font-weight:700}
+.jobs tr:last-child th,.jobs tr:last-child td{border-bottom:0}
+.key{display:inline-flex;align-items:center;gap:6px;margin-right:14px;white-space:nowrap}
+.key svg{width:16px;height:16px;color:var(--grey)}
+@container (max-width:520px){.jobs .ic{display:none}.jobs th,.jobs td{padding-inline:4px}}
+.earn{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px;margin-top:22px}
+.earn .card{display:grid;gap:8px;align-content:start}
+.earn .card h3{margin:0}
+.earn svg{width:32px;height:32px;color:var(--or);fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+.earn .pr{font:800 24px/1.1 var(--d);letter-spacing:-.03em}
+.earn .un{font-size:13.5px;line-height:1.45;color:var(--dim)}
+.mg{display:flex;justify-content:space-between;font:500 12px var(--m);text-transform:uppercase;letter-spacing:.03em;color:var(--or);margin-top:6px}
+.meter{height:4px;background:var(--tint2)}
+.meter i{display:block;height:100%;background:var(--or)}
+.ladder{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px;margin-top:24px}
+.rung .rise{height:196px;display:flex;flex-direction:column;justify-content:flex-end;border-bottom:1px solid var(--or);margin-bottom:14px}
+.rung .amt{font:800 clamp(26px,2.8vw,40px)/1 var(--d);letter-spacing:-.04em;margin-bottom:8px}
+.rung .blk{display:block;height:calc(var(--v)*1.5px);background:var(--or)}
+.rung.plan .blk{background:var(--tint);border:1.5px dashed var(--or);border-bottom:0}
+.rung .when{font:500 12px var(--m);text-transform:uppercase;letter-spacing:.03em;color:var(--or)}
+.rung h3{margin:4px 0 6px}
+.rung ul{margin:6px 0 0;padding-left:18px;color:var(--dim);font-size:15.5px}
+
+/* ---- order ---- */
+.prices{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.25fr);gap:32px 28px;margin-top:clamp(40px,5vw,72px)}
+.unit{border-top:1px solid var(--line);padding-top:18px;display:flex;flex-direction:column;gap:6px}
+.unit.hero{border-top-color:var(--or)}
+.unit svg{width:120px;height:auto;margin-bottom:14px}
+.unit .pr{font:800 clamp(26px,2.7vw,38px)/1.05 var(--d);letter-spacing:-.04em}
+.unit.hero .pr{color:var(--or)}
+.unit p{color:var(--dim);font-size:15.5px;margin:0}
+.tag{display:inline-block;font:500 11px/1 var(--m);text-transform:uppercase;letter-spacing:.04em;border:1px dashed var(--or);color:var(--or);border-radius:2px;padding:5px 7px;vertical-align:middle;margin-left:8px}
+.plist{margin:0;display:grid}
+.plist div{display:grid;gap:3px;padding:14px 0;border-bottom:1px solid var(--line)}
+.plist div:first-child{padding-top:0}
+.plist div:last-child{border-bottom:0;padding-bottom:0}
+.plist dt{font:700 17px/1.25 var(--d)}
+.plist dd{margin:0}
+.plist .p{font:500 13px/1.5 var(--m);color:var(--or)}
+.plist .n{color:var(--dim);font-size:14px}
+.calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:clamp(24px,4vw,64px);margin-top:clamp(40px,5vw,72px);border:1px solid var(--line);padding:clamp(18px,2.6vw,36px)}
+.calc .ctl{display:grid;gap:20px;align-content:start}
+.calc .lbl{font:500 12px var(--m);text-transform:uppercase;letter-spacing:.03em;color:var(--dim)}
+.calc .tot{font:800 clamp(48px,7.4vw,112px)/.9 var(--d);letter-spacing:-.04em;color:var(--or);margin-top:8px}
+.calc .units{margin-top:16px;gap:8px;min-height:40px}
+.calc .units svg{height:34px}
+.cmp{display:grid;gap:10px;margin-top:20px;font-size:14px}
+.cmp .r{display:grid;grid-template-columns:6.2em minmax(0,1fr);gap:10px;align-items:center}
+.cmp .t{display:flex;height:12px}
+.cmp .t i{display:block;height:12px;background:var(--grey);border-radius:0 2px 2px 0}
+.cmp .t i.f{background:var(--or)}
+.cmp .t i.f.cut{border-radius:0}
+.cmp .t i.x{background:var(--tint);border:1.5px dashed var(--or);border-left:0}
+.sheet{padding:clamp(20px,3.8vw,60px);margin-top:clamp(40px,5vw,72px);color-scheme:light}
+.sheet h3{font-size:clamp(30px,4.6vw,68px);font-weight:800;line-height:.9;letter-spacing:-.04em;text-transform:uppercase}
+.sheet .lead{color:var(--on);margin:14px 0 0;max-width:60ch}
+.fgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 28px;margin-top:clamp(24px,3vw,40px)}
+.f{display:grid;gap:8px;align-content:start;border:0;padding:0;margin:0}
+.f.w{grid-column:1/-1}
+.f>label,.f>legend,.f .lbl{font:500 12px/1.4 var(--m);text-transform:uppercase;letter-spacing:.03em;padding:0}
+.f>legend{margin-bottom:8px}
+.opt{color:var(--on);margin-left:8px}
+.opt::before{content:"("}.opt::after{content:")"}
+.sheet input[type=text],.sheet input[type=email],.sheet input[type=tel],.sheet input[type=number],.sheet select,.sheet textarea{width:100%;min-height:48px;padding:11px 14px;border:0;border-radius:2px;background:var(--bg);color:var(--ink);font:400 16px/1.4 var(--d);caret-color:var(--or);color-scheme:dark}
+.sheet textarea{min-height:120px;resize:vertical;display:block}
+.sheet select{appearance:none;-webkit-appearance:none;padding-right:40px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%23ff6a13' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 15px center;background-size:12px 8px;cursor:pointer}
+.sheet input::placeholder,.sheet textarea::placeholder{color:#93918d}
+.sheet input:hover,.sheet select:hover,.sheet textarea:hover{background-color:#000}
+.sheet input:focus-visible,.sheet select:focus-visible,.sheet textarea:focus-visible{outline:3px solid var(--bg);outline-offset:2px;box-shadow:inset 0 0 0 2px var(--or)}
+.sheet button:focus-visible,.sheet [tabindex]:focus-visible{outline:3px solid var(--bg);outline-offset:2px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{position:relative;display:inline-flex}
+.chip input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.chip span{display:inline-flex;align-items:center;gap:9px;min-height:44px;padding:0 15px;border:1.5px solid var(--bg);border-radius:2px;font:500 12px/1 var(--m);text-transform:uppercase;letter-spacing:.03em;transition:background-color .2s}
+.chip:hover span{background:rgba(15,17,19,.13)}
+.chip input:checked+span{background:var(--bg);color:var(--or)}
+.chip input:focus-visible+span{outline:3px solid var(--bg);outline-offset:2px}
+.chip.box span::before{content:"";width:13px;height:13px;border:1.5px solid currentColor;border-radius:2px;flex:none}
+.chip.box input:checked+span::before{border-color:var(--or);background:var(--or) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Cpath d='M3 7.4l2.7 2.7L11 4.4' fill='none' stroke='%230f1113' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/11px no-repeat}
+.pq{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.pq input[type=number]{width:7.5em}
+.agree{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:start;font:400 16px/1.45 var(--d)!important;text-transform:none!important;letter-spacing:0!important;cursor:pointer}
+.agree input{width:22px;height:22px;margin:1px 0 0;accent-color:var(--bg);cursor:pointer}
+.err{display:none;margin:0;justify-self:start;background:var(--bg);color:var(--or);font:500 12.5px/1.45 var(--m);padding:6px 10px;border-radius:2px}
+.f.bad .err{display:block}
+.f.bad input[type=text],.f.bad input[type=email],.f.bad input[type=number],.f.bad select{outline:2px solid var(--bg);outline-offset:3px}
+.stored{font-size:13.5px;color:var(--on);margin:0;max-width:60ch}
+.send{display:flex;flex-wrap:wrap;gap:14px 24px;align-items:center}
+.refno{font:800 clamp(56px,11vw,160px)/.86 var(--d);letter-spacing:-.04em;margin:18px 0 12px}
+.sum{display:grid;grid-template-columns:12em minmax(0,1fr);gap:8px 18px;margin:26px 0 0;padding-top:20px;border-top:1px solid var(--onl);font-size:15.5px}
+.sum dt{font:500 12px/1.9 var(--m);text-transform:uppercase;letter-spacing:.03em;color:var(--on)}
+.sum dd{margin:0;font-weight:500;overflow-wrap:anywhere}
+.sheet .copybox{width:100%;min-height:230px;margin-top:18px;font:400 13px/1.5 var(--m)!important}
+.pend{display:inline-block;font:500 12px/1.5 var(--m);background:var(--bg);color:var(--or);padding:6px 10px;border-radius:2px;margin-top:10px}
+
+/* ---- order book (team only) ---- */
+.bsum{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px 28px;margin-top:clamp(36px,4.4vw,64px)}
+.trial{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;margin-top:18px}
+.trial i{height:14px;background:var(--tint2)}
+.trial i.on{background:var(--or)}
+.bignum{font:800 clamp(44px,5vw,68px)/.9 var(--d);letter-spacing:-.04em;margin-top:18px;display:block;color:var(--or)}
+.rows{list-style:none;margin:clamp(36px,4.4vw,64px) 0 0;padding:0}
+.row{display:grid;grid-template-columns:8em minmax(0,1fr) 13em;gap:6px 24px;padding:20px 0;border-top:1px solid var(--line)}
+.row .rref{display:block;font:800 19px/1.2 var(--d);letter-spacing:-.02em;color:var(--or)}
+.row .rdate{font:400 12px var(--m);color:var(--dim)}
+.row .rorg{font-weight:700;font-size:18px}
+.row p{margin:4px 0 0;font-size:15.5px;color:var(--dim);overflow-wrap:anywhere}
+.row p.rask{color:var(--ink)}
+.row p.rmsg{white-space:pre-wrap;max-width:70ch}
+.row select{width:100%;min-height:44px;padding:8px 36px 8px 12px;border:1px solid var(--line);border-radius:2px;background:var(--bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%23ff6a13' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") right 13px center/12px 8px no-repeat;color:var(--ink);font:500 12px var(--m);text-transform:uppercase;letter-spacing:.03em;appearance:none;-webkit-appearance:none;cursor:pointer}
+.row select:hover{border-color:var(--or)}
+.row select[data-s=New]{border-color:var(--or);color:var(--or)}
+.row .rerr{display:block;font:400 12px/1.4 var(--m);color:var(--or);margin-top:6px}
+.empty{margin-top:clamp(36px,4.4vw,64px);padding:28px 22px;border:1px dashed var(--line);color:var(--dim)}
+
+@media (prefers-reduced-motion:no-preference){
+.rr{animation:drive 2.6s cubic-bezier(.3,.7,.3,1) .3s both}
+.beam{animation:glow 1.4s ease 2.6s both}
+@keyframes drive{from{transform:translateX(-380px)}to{transform:none}}
+@keyframes glow{from{opacity:0}to{opacity:1}}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+@media(min-width:981px){.in>h2+.lede,.closer .cta{margin-left:calc(50% + clamp(14px,2.5vw,40px))}}
+@media(max-width:980px){.lab,.two,.figs,.figs.eq,.calc{grid-template-columns:minmax(0,1fr)}.feat,.honest,.team{grid-template-columns:repeat(2,minmax(0,1fr))}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.logos{grid-template-columns:minmax(0,1fr)}
+.prices{grid-template-columns:repeat(2,minmax(0,1fr))}.prices .plistwrap{grid-column:1/-1}.bsum{grid-template-columns:minmax(0,1fr)}
+.ladder{grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 28px}.rung .rise{height:auto;border-bottom:0;margin-bottom:10px;justify-content:flex-start;min-height:58px}.rung .blk{height:14px;width:max(4px,calc(var(--v)*1%))}.rung.plan .blk{border:1.5px dashed var(--or);border-left:0}.rung:not(.plan):not(.now) .blk{min-width:6px}}
+@media(max-width:600px){body{font-size:16px}.hrow{grid-template-columns:minmax(0,1fr)}.stats .in{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:26px}.stat:nth-child(3){padding-left:0;border-left:0}.feat,.honest,.team,.steps,.vs,.spec,.voice,.ladder,.earn,.prices,.fgrid{grid-template-columns:minmax(0,1fr)}.sw{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:18px}nav .brand span{display:none}
+table{font-size:13.5px}.stack thead{display:none}.stack tr{display:grid;padding-block:12px;border-bottom:1px solid var(--line)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0;text-align:right}.stack td::before{content:attr(data-l);color:var(--dim);text-align:left;font:400 12px/1.7 var(--m);text-transform:uppercase}.stack td:first-child{font-weight:700;font-size:16px}.stack td:first-child::before{content:none}tr.us td{background:none}
+.sum{grid-template-columns:minmax(0,1fr);gap:2px}.sum dd{margin-bottom:10px}.row{grid-template-columns:minmax(0,1fr)}.rung .rise{min-height:0}}
+</style>
+
+<style>
+/* added: build photos, funding and team cards */
+.shots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:clamp(30px,3.6vw,52px)}
+.shots figure{margin:0;border:1px solid var(--line);border-radius:3px;overflow:hidden;background:var(--bg)}
+.shots img{display:block;width:100%;height:210px;object-fit:cover}
+.shots figcaption{font-size:12.5px;color:var(--ink2,#6b7280);padding:9px 11px;border-top:1px solid var(--line)}
+.shots .wide{grid-column:span 2}
+.shots .wide img{height:210px}
+@media (max-width:900px){.shots{grid-template-columns:repeat(2,minmax(0,1fr))}.shots .wide{grid-column:span 2}}
+@media (max-width:560px){.shots{grid-template-columns:1fr}.shots .wide{grid-column:span 1}.shots img,.shots .wide img{height:auto}}
+.fund{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px;margin-top:clamp(30px,3.6vw,52px)}
+.fund .card h3{color:var(--or)}
+.fund .card .amt{font:800 clamp(26px,2.6vw,34px)/1 var(--d);letter-spacing:-.03em;margin:0 0 8px}
+@media (max-width:800px){.fund{grid-template-columns:1fr}}
+.tm{display:flex;flex-direction:column;gap:2px}
+.tm .role{color:var(--or);font-weight:700;font-size:13px;letter-spacing:.02em;text-transform:uppercase;margin:0 0 6px}
+</style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs>
+<symbol id="mark" viewBox="0 0 64 64">
+<rect width="64" height="64" fill="#0f1113"/>
+<path d="M8 12 L56 8 L56 27 L8 31Z" fill="#f3f2ee"/>
+<path d="M8 44 L56 41 L56 56 L8 56Z" fill="#f3f2ee" opacity=".55"/>
+<path d="M22 37 L56 31 L56 41 L22 38Z" fill="#ff6a13" opacity=".55"/>
+<circle cx="19" cy="37" r="6.5" fill="#ff6a13"/>
+<circle cx="19" cy="37" r="2.6" fill="#fff4ea"/>
+</symbol>
+<symbol id="gy" viewBox="0 0 26 26"><circle cx="13" cy="13" r="11" fill="currentColor"/><path d="M7.5 13.5l3.6 3.6 7.4-8" fill="none" stroke="#0f1113" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="gp" viewBox="0 0 26 26"><circle cx="13" cy="13" r="10" fill="none" stroke="currentColor" stroke-width="2"/><path d="M13 3a10 10 0 0 0 0 20z" fill="currentColor"/></symbol>
+<symbol id="gn" viewBox="0 0 26 26"><circle cx="13" cy="13" r="10" fill="none" stroke="currentColor" stroke-width="2" opacity=".6"/></symbol>
+<symbol id="i-rr" viewBox="0 0 40 24"><rect x="8" y="5" width="24" height="7" rx="2"/><path d="M12 12l-3 4M28 12l3 4"/><circle cx="9" cy="19" r="3.5"/><circle cx="31" cy="19" r="3.5"/></symbol>
+<symbol id="i-throw" viewBox="0 0 40 24"><circle cx="10" cy="13" r="6"/><circle cx="30" cy="13" r="6"/><path d="M16 13h8M20 13l-5 9"/></symbol>
+<symbol id="i-track" viewBox="0 0 40 24"><rect x="5" y="12" width="30" height="9" rx="4.5"/><path d="M11 12l3-6h12l3 6"/></symbol>
+<symbol id="i-drone" viewBox="0 0 40 24"><path d="M6 6h10M24 6h10M11 6v5M29 6v5"/><rect x="11" y="11" width="18" height="6" rx="2"/><path d="M15 17l-2 5M25 17l2 5"/></symbol>
+<symbol id="i-dog" viewBox="0 0 40 24"><path d="M5 5l4 6h17l5-5 4 3-4 4-5-2M11 11v11M15 11v11M24 11v11M28 13v9"/></symbol>
+<symbol id="i-quad" viewBox="0 0 40 24"><rect x="7" y="4" width="26" height="7" rx="2"/><path d="M11 11l-3 5 2 6M16 11l-3 5 2 6M25 11l3 5-2 6M30 11l3 5-2 6"/></symbol>
+</defs>
+</svg>
+<div id="tip" role="status" hidden></div>
 
-<div class="progress"></div>
+<nav aria-label="Main">
+<div class="in">
+<a class="brand" href="#top"><svg aria-hidden="true"><use href="#mark"/></svg><span>RubbleRun</span></a>
+<div class="links" id="navlinks">
+<a href="#story">Story</a><a href="#robot">The robot</a><a href="#mission">Mission</a><a href="#compare">Compare</a><a href="#impact">Impact</a><a href="#build">Build</a><a href="#plan">Plan</a><a href="#order">Order</a><a href="#brand">Brand</a><a href="#team">Team</a>
+</div>
+</div>
+</nav>
 
-<header class="nav">
-  <div class="wrap">
-    <a class="brand" href="#top">
-      <span class="mark"></span>
-      RubbleRun <small>Rescue Robotics</small>
-    </a>
-    <nav>
-      <a href="#problem">Problem</a>
-      <a href="#product">Robot</a>
-      <a href="#demo">How it moves</a>
-      <a href="#evidence">Evidence</a>
-      <a href="#team">Team</a>
-    </nav>
-    <a class="cta" href="#contact">Contact</a>
-  </div>
+<header class="hero" id="top">
+<svg class="scene" id="scene" viewBox="0 280 1200 360" preserveAspectRatio="xMaxYMax slice" aria-label="Cross-section of collapsed rubble. RubbleRun drives through a narrow gap and its headlight reaches a trapped survivor's hand.">
+<defs>
+<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0a0b0c"/><stop offset="1" stop-color="#1d2226"/></linearGradient>
+<linearGradient id="bm" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ff6a13" stop-opacity=".75"/><stop offset="1" stop-color="#ff6a13" stop-opacity="0"/></linearGradient>
+<radialGradient id="hand" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ff6a13" stop-opacity=".5"/><stop offset="1" stop-color="#ff6a13" stop-opacity="0"/></radialGradient>
+</defs>
+
+<g fill="#ff6a13" opacity=".4" id="dust"></g>
+<path d="M0 360 L180 330 L330 352 L470 318 L640 340 L780 300 L930 326 L1080 296 L1200 312 L1200 470 L0 482Z" fill="#1c1f22"/>
+<path d="M0 360 L180 330 L330 352 L470 318 L640 340 L780 300 L930 326 L1080 296 L1200 312 L1200 322 L1080 306 L930 336 L780 310 L640 350 L470 328 L330 362 L180 340 L0 370Z" fill="#ff6a13"/>
+<path d="M120 400 L420 378 L430 430 L110 446Z" fill="#141619"/>
+<path d="M560 372 L860 392 L850 440 L540 424Z" fill="#141619"/>
+<path d="M900 380 L1200 360 L1200 432 L910 440Z" fill="#141619"/>
+<rect x="250" y="386" width="14" height="70" fill="#2b2f33" transform="rotate(-12 257 420)"/>
+<path d="M0 482 L1200 470 L1200 482 L0 494Z" fill="#0a0b0c"/>
+<path d="M0 548 L260 540 L520 552 L800 538 L1200 548 L1200 640 L0 640Z" fill="#1c1f22"/>
+<path d="M0 548 L260 540 L520 552 L800 538 L1200 548 L1200 556 L800 546 L520 560 L260 548 L0 556Z" fill="#ff6a1366"/>
+<path d="M330 560 L620 568 L610 600 L320 596Z" fill="#141619"/>
+<path d="M760 566 L1090 560 L1100 604 L770 606Z" fill="#141619"/>
+<rect x="0" y="482" width="1200" height="66" fill="#050506"/>
+<path d="M0 482 L1200 470 L1200 476 L0 488Z" fill="#000" opacity=".5"/>
+<circle cx="1010" cy="522" r="90" fill="url(#hand)" class="beam"/>
+<path d="M1060 548 C1040 528 1022 520 1000 520 L978 520 C970 520 968 530 976 532 L996 534 L972 536 C962 538 964 548 974 547 L998 545 C992 548 994 556 1002 555 L1030 552Z" fill="#f3f2ee" class="beam"/>
+<path d="M1060 548 L1120 546 L1120 552 L1060 552Z" fill="#f3f2ee" class="beam"/>
+<g class="rr">
+<path d="M560 512 L990 468 L990 560 L560 528Z" fill="url(#bm)" class="beam"/>
+<rect x="440" y="500" width="120" height="22" rx="5" fill="#0f1113" stroke="#ff6a13"/>
+<rect x="448" y="503" width="56" height="5" rx="2" fill="#ff6a13"/>
+<circle cx="560" cy="512" r="6" fill="#ff6a13"/><circle cx="560" cy="512" r="2.5" fill="#fff4ea"/>
+<path d="M465 520 L455 534 L470 540 M535 520 L545 534 L530 540" stroke="#f3f2ee" stroke-width="4" fill="none" stroke-linecap="round"/>
+<circle cx="465" cy="540" r="8" fill="#0f1113" stroke="#f3f2ee" stroke-width="3"/>
+<circle cx="535" cy="540" r="8" fill="#0f1113" stroke="#f3f2ee" stroke-width="3"/>
+</g>
+</svg>
+<div class="copy">
+<h1>A rescue scout for the last 10 meters.</h1>
+<div class="hrow"><p class="meta">Wheel-leg rescue robot<br>Conrad Challenge 2026-27</p><div><p>RubbleRun is a 3.6 kg wheel-leg robot that slips into rubble too tight for a rescuer, finds the survivor, and brings them supplies. It is cheap enough to risk, so the robot takes the risk instead of a person.</p>
+<div class="cta"><a class="btn p" href="#robot">Explore the robot</a><a class="btn" href="#story">Read our story</a></div></div></div>
+</div>
 </header>
 
-<!-- ------------------------------------------------------------------ hero -->
-<section class="hero" id="top">
-  <div class="wrap">
-    <div class="hero-copy">
-      <span class="eyebrow"><i></i>Conrad Challenge 2026–2027</span>
-      <h1>First in.<br>Last to fail.<br><em>Cheap enough to lose.</em></h1>
-      <p class="lede">
-        RubbleRun is a 3.6 kg four-wheeled robot with active five-link suspension.
-        It fits through gaps a person cannot enter, keeps its body level across
-        rubble, finds people with on-board detection, and carries 3 kg of supplies
-        to them.
-      </p>
-      <div class="hero-actions">
-        <a class="btn btn-primary" href="#demo">See it move
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-        </a>
-        <a class="btn btn-ghost" href="#evidence">The measured evidence</a>
-      </div>
-    </div>
-    <div class="hero-photo reveal">
-      <img src="img/hero-3q.jpg" alt="The RubbleRun prototype on a wooden bench, front legs extended" width="1024" height="768">
-      <span class="tag">Prototype · 3.6 kg</span>
+<section class="stats" aria-label="Key specifications">
+<div class="band"><div class="in">
+<div class="stat"><b>3.6 kg</b><span>Light enough to carry in one hand</span></div>
+<div class="stat"><b>10 cm</b><span>Openings it is designed to slip through</span></div>
+<div class="stat"><b>15 cm</b><span>Obstacles it is designed to climb</span></div>
+<div class="stat"><b>3 kg</b><span>Payload, 0.83 of its own weight</span></div>
+</div></div>
+</section>
+
+<section class="band" id="story">
+<div class="in">
+<h2>The survivor is close. The gap is the problem.</h2>
+<div class="two">
+<div>
+<p class="lede">After a building collapses, a survivor can be just a few meters from rescuers and still be out of reach. Between them is rubble, with gaps sometimes only 10 cm high. Too narrow for a person. Too unstable to dig through fast. Rescuers call it the last 10 meters.</p>
+<p>Earthquakes are not rare. The USGS recorded 14,588 earthquakes of magnitude 4.0 or higher in 2015 alone, on par with earlier years. The ASTM E2801 standard describes the voids inside a collapse as spaces below 0.6 m, some only 10 cm high.</p>
+<p>Every tool rescuers have today solves part of the problem. Search dogs take years to train. Drones cannot fly inside. Tracked robots are too bulky. Throwable cameras can only watch. Legged robots like Spot climb well, but at around $74,500 they are too precious to send where they might not come back.</p>
+<p>So rescuers face a painful trade: send a person into a dangerous void, or spend precious time clearing debris while a survivor waits. We started RubbleRun to remove that trade.</p>
+</div>
+<div class="mvv">
+<div class="card"><b>Mission</b><p>Get help to a trapped survivor sooner, without putting another rescuer in danger.</p></div>
+<div class="card"><b>Vision</b><p>Every rescue team carries a scout that is small enough to get in and cheap enough to lose.</p></div>
+<div class="card"><b>Values</b>
+<p class="vals"><strong>Rescuers decide.</strong> RubbleRun gives them information. It never decides for them.<br>
+<strong>Expendable by design.</strong> A robot can be rebuilt in 72 hours. A rescuer cannot.<br>
+<strong>Honest about limits.</strong> Untested specs are called design targets until we test them.<br>
+<strong>Works when nothing else does.</strong> Detection runs offline, because networks fail in disasters.</p></div>
+</div>
+</div>
+<div class="figs">
+<figure class="fig">
+<h3>RubbleRun is designed for a 10 cm gap. Legged robots need 45 to 60 cm.</h3>
+<p class="sub">The opening each tool needs, drawn to one scale.</p>
+<div class="plot" id="gGap"></div>
+<p class="src">Sources: ASTM E2801; manufacturer dimensions in our competitor research (November 2026). The dashed outline is a design target, not yet tested. The person is an illustration.</p>
+</figure>
+<figure class="fig">
+<h3>Earthquakes of magnitude 4.0 or higher are not rare</h3>
+<span class="qnum">14,588</span>
+<p class="sub">recorded in 2015 alone. Each dot is about 146 earthquakes.</p>
+<div class="dots" id="gQuake" role="img" aria-label="A grid of 100 dots. Each dot stands for about 146 earthquakes, 14,588 in total." data-tip="14,588|earthquakes of M4.0+ in 2015. One dot is about 146."></div>
+<p class="src">Source: USGS earthquake catalog, 2015.</p>
+</figure>
+</div>
+</div>
+</section>
+
+<section class="band model" id="robot">
+<div class="in">
+<h2>Meet RubbleRun. Try the leg yourself.</h2>
+<p class="lede">Every wheel rides on a five-bar linkage leg, like the suspension of a legged robot. RubbleRun rolls fast on flat ground and steps over rubble when it has to. Move the sliders to see how it works.</p>
+<div class="lab">
+<div class="stage">
+<svg id="bot" viewBox="0 0 640 380" role="img" aria-label="Interactive side view of RubbleRun on sloped rubble"></svg>
+<div class="readout"><span>Body tilt <b id="rTilt">0.0°</b></span><span>Rear leg <b id="rRear">105 mm</b></span><span>Front leg <b id="rFront">105 mm</b></span><span id="rNote" class="or"></span></div>
+</div>
+<div class="ctrl">
+<div><label for="ext">Leg extension <span id="extV">105 mm</span></label><input id="ext" type="range" min="55" max="155" value="105"><div class="small">The axle sits 55 to 155 mm below the servo axis, giving 100 to 180 mm of ride height. Low to slip under a slab, high to step over a brick.</div></div>
+<div><label for="tilt">Ground slope <span id="tiltV">8°</span></label><input id="tilt" type="range" min="-14" max="14" value="8"></div>
+<div><div class="clbl">Self-leveling</div><div class="seg" id="lvl"><button type="button" aria-pressed="true" data-v="1">On</button><button type="button" aria-pressed="false" data-v="0">Off</button></div><div class="small" style="margin-top:8px">An onboard IMU feels the tilt and pushes down only the low corner, so the body and the cup of water stay level.</div></div>
+<div><div class="clbl">Front module</div><div class="seg" id="mod"><button type="button" aria-pressed="true" data-v="pod">Supply pod</button><button type="button" aria-pressed="false" data-v="cam">Camera pole</button><button type="button" aria-pressed="false" data-v="mic">Listening sensor</button></div></div>
+<p class="small" style="margin:0">Illustrative model. The leg uses the real 55 to 155 mm axle range; body proportions are approximate.</p>
+</div>
+</div>
+<div class="feat">
+<div class="card"><h3>Five-bar leg</h3><p>Two servos drive each leg. Moving them together raises or lowers the wheel; offsetting them swings it forward or back to reach around an obstacle. Symmetric drive keeps the wheel on the frame center line so it does not scrub against walls.</p></div>
+<div class="card"><h3>Active balancing</h3><p>An IMU loop turns tilt into a target height for each wheel. Inverse kinematics converts that into servo angles, so the operator sets a height, not angles. Four cascade PID loops run heading, roll, leg length and leg angle every 35 ms.</p></div>
+<div class="card"><h3>Offline victim detection</h3><p>An onboard ESP32-CAM and K210 vision chip spot people with no network at all, which matters when cell towers are down too. The same camera feed is the operator's view.</p></div>
+<div class="card"><h3>Swappable front module</h3><p>The front swaps between a supply pod for water, a tourniquet or a radio, a camera pole to look over debris, and a listening sensor to hear tapping or calls.</p></div>
+<div class="card"><h3>Fails gracefully</h3><p>Leg servos run on a serial bus and wheel drives on CAN, so a fault on one leaves the other working. If one leg jams, the robot is designed to drive out on three.</p></div>
+<div class="card"><h3>Built to be rebuilt</h3><p>Off-the-shelf parts keep the bill of materials at about $250. A broken unit can be rebuilt within 72 hours, so losing one in the rubble is a cost, not a disaster.</p></div>
+</div>
+</div>
+</section>
+
+
+<section class="band" id="build">
+  <div class="in">
+    <h2>The build, unretouched.</h2>
+    <p class="lede">Printed frame, machined chassis plate, eight bus servos on the legs and four independent wheel motors. These are photographs of the working prototype, not renders.</p>
+    <div class="shots">
+      <figure class="wide"><img src="img/three-quarter.jpg" alt="Three-quarter view of the prototype" loading="lazy"><figcaption>Prototype, three-quarter view. Printed cage around the electronics bay.</figcaption></figure>
+      <figure><img src="img/side.jpg" alt="Side view of the prototype" loading="lazy"><figcaption>Side view: one five-link leg per wheel.</figcaption></figure>
+      <figure><img src="img/leg-detail.jpg" alt="Close-up of one leg and wheel" loading="lazy"><figcaption>One leg: two cranks, two couplers, wheel on the axle.</figcaption></figure>
+      <figure><img src="img/side-low.jpg" alt="Low side view with legs extended" loading="lazy"><figcaption>Legs extended, chassis raised.</figcaption></figure>
+      <figure><img src="img/above.jpg" alt="High three-quarter view" loading="lazy"><figcaption>From above: the frame takes the impact, not the electronics.</figcaption></figure>
     </div>
   </div>
 </section>
+<section class="band" id="mission">
+<div class="in">
+<h2>One mission, four steps</h2>
+<p class="lede">Get in, find, deliver, report. No tool rescuers use today can do all four in tight rubble.</p>
+<div class="steps">
+<div class="step"><svg viewBox="0 0 300 150" aria-hidden="true"><path d="M0 0H300V62L0 70Z" fill="#1c1f22"/><path d="M0 62L300 56V62L0 70Z" fill="#ff6a13"/><path d="M0 108L300 104V150H0Z" fill="#1c1f22"/><path d="M168 88L300 72V110L168 94Z" fill="#ff6a13" opacity=".35"/><rect x="100" y="80" width="68" height="16" rx="4" fill="#0f1113" stroke="#f3f2ee"/><circle cx="168" cy="88" r="4" fill="#ff6a13"/><circle cx="112" cy="102" r="6" fill="#0f1113" stroke="#f3f2ee" stroke-width="3"/><circle cx="156" cy="102" r="6" fill="#0f1113" stroke="#f3f2ee" stroke-width="3"/><path d="M40 72V106M34 78L40 72L46 78M34 100L40 106L46 100" stroke="#ff6a13" stroke-width="2.5" fill="none"/><text x="52" y="94" fill="#ff6a13" font-size="13" font-family="Archivo">10 cm</text></svg><div><h3>1. Get in</h3><p>Slips through 10 cm openings and climbs 15 cm steps, staying level so the cargo stays put.</p></div></div>
+<div class="step"><svg viewBox="0 0 300 150" aria-hidden="true"><path d="M0 120L80 96L160 112L240 90L300 104V150H0Z" fill="#141619"/><path d="M118 70C128 56 150 52 166 62L176 96L120 100Z" fill="#c9c7c1"/><circle cx="142" cy="56" r="14" fill="#f3f2ee"/><rect x="104" y="36" width="88" height="76" fill="none" stroke="#ff6a13" stroke-width="3"/><rect x="104" y="20" width="76" height="18" fill="#ff6a13"/><text x="110" y="33" font-size="12" font-family="Archivo" font-weight="700" fill="#0f1113">Person 0.91</text><circle cx="22" cy="22" r="5" fill="#ff6a13"/><text x="32" y="26" font-size="11" fill="#f3f2ee" font-family="Archivo">Offline</text></svg><div><h3>2. Find</h3><p>Onboard vision flags a person and shows the operator the same view. Illustration, not real output.</p></div></div>
+<div class="step"><svg viewBox="0 0 300 150" aria-hidden="true"><path d="M0 120H300V150H0Z" fill="#1c1f22"/><rect x="70" y="82" width="90" height="18" rx="4" fill="#0f1113" stroke="#f3f2ee"/><rect x="160" y="76" width="34" height="26" rx="4" fill="#ff6a13"/><path d="M206 92C200 104 200 112 210 118C220 112 220 104 214 92Z" fill="#f3f2ee"/><circle cx="84" cy="110" r="9" fill="#0f1113" stroke="#f3f2ee" stroke-width="3"/><circle cx="146" cy="110" r="9" fill="#0f1113" stroke="#f3f2ee" stroke-width="3"/><path d="M228 116C240 104 258 102 272 108L270 120H228Z" fill="#f3f2ee"/><text x="70" y="56" font-size="13" fill="#ff6a13" font-family="Archivo">up to 3 kg</text></svg><div><h3>3. Deliver</h3><p>Drops water, a tourniquet or a radio right beside the survivor, the moment they are found.</p></div></div>
+<div class="step"><svg viewBox="0 0 300 150" aria-hidden="true"><path d="M0 0H300V40L0 48Z" fill="#1c1f22"/><path d="M0 104L300 100V150H0Z" fill="#1c1f22"/><rect x="30" y="80" width="60" height="16" rx="4" fill="#0f1113" stroke="#f3f2ee"/><circle cx="90" cy="88" r="4" fill="#ff6a13"/><path d="M110 70Q150 40 190 70M122 78Q150 58 178 78" stroke="#ff6a13" stroke-width="3" fill="none" stroke-linecap="round"/><rect x="206" y="58" width="70" height="48" rx="6" fill="#0f1113" stroke="#f3f2ee"/><circle cx="241" cy="82" r="6" fill="#ff6a13"/><circle cx="241" cy="82" r="13" fill="none" stroke="#ff6a13" opacity=".5"/></svg><div><h3>4. Report</h3><p>Sends the survivor's position back to the team outside, so rescuers decide where to dig.</p></div></div>
+</div>
+</div>
+</section>
 
-<div class="specstrip">
-  <div class="wrap">
-    <div class="spec"><b>3.6 kg</b><span>all-up mass</span></div>
-    <div class="spec"><b>310 mm</b><span>width across the legs</span></div>
-    <div class="spec"><b>3 kg</b><span>payload delivered</span></div>
-    <div class="spec"><b>85.3%</b><span>detection at 1–5 m</span></div>
+<section class="band model" id="compare">
+<div class="in">
+<h2>Small enough to get in. Cheap enough to risk.</h2>
+<p class="lede">We profiled 15 rescue tools. Big legged robots climb well but weigh 34 to 60 kg and cannot fit a void. Throwable robots fit, but carry nothing and have no AI. RubbleRun is the only one that combines all three jobs.</p>
+<div class="figs" style="margin-top:28px">
+<figure class="fig">
+<h3>Only RubbleRun does all three jobs</h3>
+<p class="sub"><span class="key"><svg aria-hidden="true"><use href="#gy"/></svg>Yes</span><span class="key"><svg aria-hidden="true"><use href="#gp"/></svg>Partly</span><span class="key"><svg aria-hidden="true"><use href="#gn"/></svg>No</span></p>
+<table class="jobs">
+<thead><tr><th scope="col">Tool</th><th scope="col">Gets in</th><th scope="col">Finds</th><th scope="col">Delivers</th></tr></thead>
+<tbody id="gJobs"></tbody>
+</table>
+<p class="src">Source: our competitor research (November 2026). RubbleRun's row shows design targets until field tested. The table below gives the detail behind each mark.</p>
+</figure>
+<figure class="fig">
+<h3>RubbleRun is designed to carry the most for its own weight</h3>
+<p class="sub">Payload divided by the tool's own weight.</p>
+<div class="hb" id="gPay"></div>
+<p class="src">Source: manufacturer spec sheets in our competitor research (November 2026). The dashed bar is a design target, not yet tested.</p>
+</figure>
+</div>
+<div class="figs eq" style="margin-top:14px">
+<figure class="fig">
+<h3>RubbleRun is the only tool under 10 kg and under $5,000</h3>
+<p class="sub">Price against weight. Both axes use a log scale.</p>
+<div class="plot" id="gScatter"></div>
+<p class="src">Source: manufacturer and reseller list prices in our competitor research (November 2026). Estimated and unverified prices are left out. The hollow marker is a target price.</p>
+</figure>
+<figure class="fig">
+<h3>RubbleRun weighs about a tenth as much as Spot</h3>
+<p class="sub">Weight of each tool. A search dog weighs 25 to 40 kg and is not drawn.</p>
+<div class="hb" id="wbars"></div>
+<p class="src">Source: manufacturer spec sheets in our competitor research (November 2026). RubbleRun's 3.6 kg is measured.</p>
+</figure>
+</div>
+<h3 class="sec">The full comparison</h3>
+<div class="tablewrap scroll">
+<table class="stack">
+<thead><tr><th>Tool</th><th>Gets in a tight void</th><th>Finds the survivor</th><th>Delivers supplies</th><th class="n">Weight</th><th class="n">Climbs</th><th class="n">Price (USD)</th></tr></thead>
+<tbody id="cmp"></tbody>
+</table>
+</div>
+<p class="small" style="margin-top:10px">RubbleRun figures are design targets until field tested. "Partly" for finding means a camera an operator must watch, with no built-in victim detection. Sources: manufacturer spec sheets and resellers, compiled in our competitor research (November 2026).</p>
+<h3 class="sec">One Spot, or a fleet of scouts</h3>
+<div class="vs">
+<div class="card"><span class="small">1 Spot</span><b>$74,500</b><div class="units"><svg class="spot" viewBox="0 0 90 60" aria-hidden="true"><rect x="10" y="14" width="70" height="20" rx="6" fill="currentColor"/><path d="M18 34L14 56M30 34L34 56M60 34L56 56M72 34L76 56" stroke="currentColor" stroke-width="5" stroke-linecap="round"/><rect x="74" y="8" width="14" height="12" rx="3" fill="currentColor"/></svg></div></div>
+<div class="card" style="border-top-color:var(--or)"><span class="small">4 RubbleRun</span><b class="or">$18,000</b><div class="units" id="fleet"></div></div>
+</div>
+<p class="small" style="margin-top:10px">At a $4,500 target price, one RubbleRun costs about one sixteenth of a Spot base unit. <a href="#order">Size your own fleet</a>.</p>
+</div>
+</section>
+
+<section class="band" id="impact">
+<div class="in">
+<h2>Who it helps</h2>
+<div class="two">
+<div>
+<p class="lede">Trapped survivors feel delayed access first. Rescue teams carry the burden: where to search, whether a passage is safe, and how to spread people and equipment under intense time pressure.</p>
+<p><strong>Users</strong> are firefighters and urban search and rescue teams working in disaster zones. <strong>Buyers</strong> are the government agencies (national and municipal disaster response departments) and the rescue companies contracted by governments or insurers that equip them. Fire and rescue services are the largest end users of rescue robots today.</p>
+<p>RubbleRun reduces uncertainty in the last few meters, so rescuers make better decisions and reach survivors faster, without sending another person into the void.</p>
+<p>Drones and search dogs are what rescuers actually used after the 2023 Turkey earthquakes. We see them as partners: drones find the site, dogs find the scent, RubbleRun goes into the gap.</p>
+<div class="cards" style="grid-template-columns:repeat(2,minmax(0,1fr));margin-top:24px">
+<div class="card"><span class="big">19.8%</span><p>Yearly growth of legged and wheel-leg robots, the fastest ground segment (Persistence)</p></div>
+<div class="card"><span class="big">¥20B</span><p>China's emergency robot sector, growing over 20% a year (People's Daily)</p></div>
+<div class="card"><span class="big">¥672B</span><p>China's central budget for disaster prevention and emergency management, 2024 to 2025</p></div>
+<div class="card"><span class="big">#1</span><p>Barrier named by market reports: high cost. That is our opening.</p></div>
+</div>
+</div>
+<figure class="fig">
+<h3>Every forecast points up</h3>
+<span class="big or" style="margin-top:14px">$19B to $35B</span>
+<p class="sub">The global search and rescue robot market in 2025. Analysts expect 13 to 19% growth a year, to $55B to $87B by the early 2030s. Small man-portable void robots are a small slice of this.</p>
+<div class="plot" id="gMarket"></div>
+<p class="src">Sources: Mordor Intelligence, $35.29B (2025) to $70.33B (2030). Persistence, $33.8B (2026) to $87.2B (2033). MRFR, $25.0B (2024) to $66.9B (2030). TechSci, $19.32B (2025) to $54.56B (2031). The shaded band runs from the lowest to the highest forecast.</p>
+</figure>
+</div>
+</div>
+</section>
+
+<section class="band model" id="plan">
+<div class="in">
+<h2>How RubbleRun reaches rescuers</h2>
+<p class="lede">A $4,500 unit with a factory price of $3,000, built on a $250 bill of materials. Rescue teams can afford several, and a broken one is rebuilt within 72 hours.</p>
+<div class="figs eq" style="margin-top:28px">
+<figure class="fig">
+<h3>From a $250 bill of materials to a $4,500 price</h3>
+<p class="sub">What one Hero unit costs to build, and what it sells for.</p>
+<div class="plot fill" id="gWater"></div>
+<p class="src">Source: Innovation Brief draft, business model (December 2026). $4,500 is a target price, drawn dashed.</p>
+</figure>
+<figure class="fig">
+<h3>Four ways we earn. The repeat ones carry the highest margins.</h3>
+<div class="earn">
+<div class="card"><svg viewBox="0 0 34 34" aria-hidden="true"><rect x="6" y="9" width="22" height="8" rx="2"/><path d="M10 17l-3 5M24 17l3 5"/><circle cx="7" cy="25" r="3.5"/><circle cx="27" cy="25" r="3.5"/><path d="M28 13h3"/></svg><h3>Pro unit</h3><span class="pr">$7,800 to $9,900</span><span class="un">per unit. Export version with IP67 sealing and explosion-proof coatings.</span><div><div class="meter"><i style="width:60%"></i></div><div class="mg"><span>Margin</span><span>60%</span></div></div></div>
+<div class="card"><svg viewBox="0 0 34 34" aria-hidden="true"><path d="M17 5c-5 7-8 11-8 15a8 8 0 0 0 16 0c0-4-3-8-8-15z"/><path d="M13 21a4 4 0 0 0 4 4"/></svg><h3>Mission supplies</h3><span class="pr">180 to 480 RMB</span><span class="un">per mission. Disposable shells and biodegradable water pouches, reordered after every use.</span><div><div class="meter"><i style="width:65%"></i></div><div class="mg"><span>Margin</span><span>65%</span></div></div></div>
+<div class="card"><svg viewBox="0 0 34 34" aria-hidden="true"><path d="M4 13l13-6 13 6-13 6z"/><path d="M10 16v7c4 3 10 3 14 0v-7M30 13v8"/></svg><h3>Training and data</h3><span class="pr">From 8,000 RMB</span><span class="un">per team per year. Field-training days and a scenario-dataset subscription.</span><div><div class="meter"><i style="width:80%"></i></div><div class="mg"><span>Margin</span><span>80%</span></div></div></div>
+<div class="card"><svg viewBox="0 0 34 34" aria-hidden="true"><circle cx="11" cy="8" r="3"/><circle cx="23" cy="8" r="3"/><path d="M11 11l-4 9 10 9 10-9-4-9"/><circle cx="17" cy="29" r="2"/></svg><h3>Licensing</h3><span class="pr">3,000 to 5,000 RMB</span><span class="un">per unit. Our five-bar leg modules and firmware, licensed to fire-equipment makers.</span><div><div class="meter"><i style="width:90%"></i></div><div class="mg"><span>Margin</span><span>90%</span></div></div></div>
+</div>
+<p class="src">Source: Innovation Brief draft, business model (December 2026). Margins are planned figures. The Hero unit sells at a $4,500 target; its margin is left out until our brief settles on one figure.</p>
+</figure>
+</div>
+<div class="two" style="margin-top:34px">
+<div><h3>Go to market</h3><p class="mute" style="margin-top:8px">Our first customers are provincial and municipal fire brigades. They pilot RubbleRun in training exercises, tell us what to fix, and become case studies for other regions. From there we sell through public tenders, direct sales to rescue agencies, local distributors, and partnerships with established rescue robot makers. Live demonstrations on simulated collapse sites build trust with buyers.</p></div>
+<div><h3>Funding</h3><p class="mute" style="margin-top:8px">We are raising a <strong style="color:var(--ink)">$210,000 pre-seed round</strong>. We are targeting government subsidies and disaster-relief grants first, then university tech funds, robotics angels and competition prizes, then impact investors. Our plan grows hardware revenue from $0.25M in Year 1 to $4.56M in Year 3.</p></div>
+</div>
+<h3 class="sec">Roadmap: each round is a bigger step, tied to what it buys</h3>
+<div class="ladder">
+<div class="rung now"><div class="rise"></div><span class="when">Now</span><h3>Prototype</h3><ul><li>Five-bar wheel-leg prototype</li><li>Onboard detection</li><li>Swappable front modules</li></ul></div>
+<div class="rung" style="--v:4.2"><div class="rise"><span class="amt">$210K</span><i class="blk" data-tip="$210,000|Pre-seed round, raising now"></i></div><span class="when">Pre-seed, raising now</span><h3>Prove it</h3><ul><li>Build 8 prototypes</li><li>Pass IP67 testing</li><li>Trials with 3 rescue teams</li><li>File 3 utility patents</li></ul></div>
+<div class="rung plan" style="--v:16"><div class="rise"><span class="amt">$800K</span><i class="blk" data-tip="$800,000|Seed round, planned for Year 1"></i></div><span class="when">Year 1, seed</span><h3>Pilot</h3><ul><li>200-unit pilot batch</li><li>CE and FCC certification</li><li>Provincial procurement catalogs</li></ul></div>
+<div class="rung plan" style="--v:100"><div class="rise"><span class="amt">$5M</span><i class="blk" data-tip="$5,000,000|Series A, planned for Year 3"></i></div><span class="when">Year 3, Series A</span><h3>Scale</h3><ul><li>Automated production</li><li>Launch the data platform</li><li>Grow export sales</li></ul></div>
+</div>
+<p class="src" style="margin-top:0">Source: Innovation Brief draft, fundraising (December 2026). Steps are drawn to one scale. Dashed steps are planned rounds.</p>
+<h3 class="sec">What we have not proven yet</h3>
+<div class="honest">
+<div class="card"><h3>Battery life and dust sealing</h3><p>Not tested yet. These are the first tests on our list.</p></div>
+<div class="card"><h3>Servo wear</h3><p>Hobby servos wear out. Units are cheap to repair, and we will track wear in trials.</p></div>
+<div class="card"><h3>Real-world detection</h3><p>We will retrain the AI on field data and lend units to rescue teams to build a track record.</p></div>
+</div>
+</div>
+</section>
+
+
+<section class="band model" id="funding">
+  <div class="in">
+    <h2>What it costs to get there.</h2>
+    <p class="lede">The financial model runs five years on a company-recognised basis: hardware settles at 30 percent of retail, so a distributor margin of about 70 percent is already deducted before revenue is booked.</p>
+    <div class="fund">
+      <div class="card"><p class="amt">¥6.5M</p><h3>Committed</h3><p>¥1.5M pre-seed plus ¥5M seed, covering ¥5.38M of planned spending across years one and two: tooling, ASTM testing, eight free placements and five hires.</p></div>
+      <div class="card"><p class="amt">$305</p><h3>Cost of goods</h3><p>Servos, ESP32-CAM, K210, battery, printed parts, PCB, delivery pod and assembly. Low enough that a lost unit costs less than a day of a rescue team's time.</p></div>
+      <div class="card"><p class="amt">$4,500</p><h3>Unit price</h3><p>About a quarter of a Throwbot 2 and one seventh of a domestic tender unit, so one buyer can afford four robots and lose one without stopping the search.</p></div>
+    </div>
+    <span class="note">Basis: company-recognised revenue at 30 percent of retail. Net profit stays negative to year five in the conservative case; the levers are the settlement ratio, consumable repeat and licensing.</span>
   </div>
+</section>
+<section class="band" id="order">
+<div class="in">
+<h2>Ask for a pilot, a demo or units</h2>
+<p class="lede"><strong style="color:var(--ink)">RubbleRun is not on sale yet. This page takes requests only and never takes payment.</strong> Tell us what your team needs and we reply within 3 working days.</p>
+<div class="prices">
+<div class="unit hero">
+<svg viewBox="0 0 120 64" aria-hidden="true"><rect x="14" y="18" width="70" height="20" rx="5" fill="#0f1113" stroke="#f3f2ee" stroke-width="2"/><rect x="20" y="23" width="30" height="4" rx="2" fill="#ff6a13"/><rect x="84" y="12" width="20" height="26" rx="4" fill="#ff6a13"/><path d="M26 38l-7 10M72 38l7 10" stroke="#f3f2ee" stroke-width="4" stroke-linecap="round"/><circle cx="18" cy="52" r="9" fill="#0f1113" stroke="#f3f2ee" stroke-width="4"/><circle cx="80" cy="52" r="9" fill="#0f1113" stroke="#f3f2ee" stroke-width="4"/></svg>
+<h3>RubbleRun Hero</h3>
+<span class="pr">$4,500 <span class="tag">target</span></span>
+<p>Standard unit with supply pod.</p>
+</div>
+<div class="unit">
+<svg viewBox="0 0 120 64" aria-hidden="true"><rect x="14" y="18" width="70" height="20" rx="5" fill="#0f1113" stroke="#f3f2ee" stroke-width="3"/><rect x="20" y="23" width="30" height="4" rx="2" fill="#ff6a13"/><rect x="84" y="12" width="20" height="26" rx="4" fill="#ff6a13" stroke="#f3f2ee" stroke-width="3"/><path d="M26 38l-7 10M72 38l7 10" stroke="#f3f2ee" stroke-width="4" stroke-linecap="round"/><circle cx="18" cy="52" r="9" fill="#0f1113" stroke="#f3f2ee" stroke-width="4"/><circle cx="80" cy="52" r="9" fill="#0f1113" stroke="#f3f2ee" stroke-width="4"/></svg>
+<h3>RubbleRun Pro</h3>
+<span class="pr">$7,800 to $9,900</span>
+<p>Export version with IP67 sealing and explosion-proof coatings.</p>
+</div>
+<div class="unit plistwrap">
+<dl class="plist">
+<div><dt>Mission supply kit</dt><dd class="p">180 to 480 RMB per mission</dd><dd class="n">Shells and water pouches.</dd></div>
+<div><dt>Training and data</dt><dd class="p">From 8,000 RMB per team per year</dd><dd class="n">Field-training days and scenario dataset.</dd></div>
+<div><dt>Leg module licence</dt><dd class="p">3,000 to 5,000 RMB per unit</dd><dd class="n">For fire-equipment makers.</dd></div>
+</dl>
+</div>
 </div>
 
-<!-- --------------------------------------------------------------- problem -->
-<section class="pad" id="problem">
-  <div class="wrap">
-    <div class="sec-head reveal">
-      <p class="kicker">The problem</p>
-      <h2>Seventy-two hours, and most of them spent looking.</h2>
-      <p class="body">
-        After a building comes down, the people who survive are usually in the
-        gaps the collapse leaves behind. Those gaps are too small for a rescuer,
-        too dark for a camera on a pole, and too many for a dog team to cover
-        quickly. The search itself is what eats the clock.
-      </p>
-    </div>
-    <div class="cards3">
-      <div class="card reveal">
-        <div class="num">01</div>
-        <h3>Too small to enter</h3>
-        <p>A collapse leaves voids a few tens of centimetres high. A rescuer in
-        protective kit cannot get into them, so the search stops at the surface.</p>
-      </div>
-      <div class="card reveal d1">
-        <div class="num">02</div>
-        <h3>Too much ground</h3>
-        <p>One block can hold dozens of voids. Checking each by hand takes hours
-        per site, and the first 72 hours decide most of the outcome.</p>
-      </div>
-      <div class="card reveal d2">
-        <div class="num">03</div>
-        <h3>Found is not reached</h3>
-        <p>Even when someone is located, water and first aid still have to be
-        carried in, which means waiting for a route to open.</p>
-      </div>
-    </div>
-  </div>
+<div class="calc" aria-labelledby="calcT">
+<div class="ctl">
+<h3 id="calcT">Size a fleet</h3>
+<div><div class="flbl" id="cProdL">Model</div><div class="seg" id="cProd" role="group" aria-labelledby="cProdL"><button type="button" aria-pressed="true" data-v="hero">Hero</button><button type="button" aria-pressed="false" data-v="pro">Pro</button></div></div>
+<div><label class="flbl" for="cQ">Units <span id="cQty">4 units</span></label><input id="cQ" type="range" min="1" max="20" value="4"></div>
+<div><button type="button" class="btn" id="cUse">Add this fleet to my request</button></div>
+</div>
+<div aria-live="polite">
+<span class="lbl" id="cLbl">4 Hero units at the target price</span>
+<div class="tot" id="cTotal">$18,000</div>
+<div class="units" id="cIcons" aria-hidden="true"></div>
+<div class="cmp">
+<div class="r"><span>Your fleet</span><span class="t" id="cBarF"></span></div>
+<div class="r"><span>One Spot</span><span class="t" id="cBarS"></span></div>
+</div>
+<p class="small" id="cSpot" style="margin:14px 0 0"></p>
+</div>
+</div>
+
+<div class="sheet">
+<form id="req" novalidate>
+<h3 id="reqT" tabindex="-1">Request form</h3>
+<p class="lead">For rescue teams, agencies and partners. Fields are required unless marked optional.</p>
+<div class="fgrid">
+<fieldset class="f w" data-f="type"><legend>What are you asking for?</legend>
+<div class="chips" id="fType"></div>
+<p class="err" id="e-type"></p></fieldset>
+<div class="f" data-f="org"><label for="fOrg">Organization</label><input id="fOrg" name="org" type="text" autocomplete="organization" maxlength="120" aria-describedby="e-org"><p class="err" id="e-org"></p></div>
+<div class="f" data-f="orgType"><label for="fOrgType">Organization type</label><select id="fOrgType" name="orgType" aria-describedby="e-orgType"><option value="">Choose one</option></select><p class="err" id="e-orgType"></p></div>
+<div class="f" data-f="country"><label for="fCountry">Country and region</label><input id="fCountry" name="country" type="text" autocomplete="country-name" maxlength="120" aria-describedby="e-country"><p class="err" id="e-country"></p></div>
+<div class="f" data-f="name"><label for="fName">Contact name</label><input id="fName" name="name" type="text" autocomplete="name" maxlength="120" aria-describedby="e-name"><p class="err" id="e-name"></p></div>
+<div class="f" data-f="email"><label for="fEmail">Email</label><input id="fEmail" name="email" type="email" autocomplete="email" maxlength="160" inputmode="email" aria-describedby="e-email"><p class="err" id="e-email"></p></div>
+<div class="f" data-f="phone"><label for="fPhone">Phone<span class="opt">optional</span></label><input id="fPhone" name="phone" type="tel" autocomplete="tel" maxlength="40"></div>
+<fieldset class="f" data-f="qty"><legend>Product and quantity<span class="opt">needed for pre-orders</span></legend>
+<div class="pq"><div class="chips"><label class="chip"><input type="radio" name="product" value="Hero" checked><span>Hero</span></label><label class="chip"><input type="radio" name="product" value="Pro"><span>Pro</span></label></div>
+<label class="vh" for="fQty">Number of units, 1 to 200</label><input id="fQty" name="qty" type="number" min="1" max="200" step="1" inputmode="numeric" placeholder="Units" aria-describedby="e-qty"></div>
+<p class="err" id="e-qty"></p></fieldset>
+<fieldset class="f" data-f="modules"><legend>Front modules wanted<span class="opt">optional</span></legend>
+<div class="chips"><label class="chip box"><input type="checkbox" name="modules" value="Supply pod"><span>Supply pod</span></label><label class="chip box"><input type="checkbox" name="modules" value="Camera pole"><span>Camera pole</span></label><label class="chip box"><input type="checkbox" name="modules" value="Listening sensor"><span>Listening sensor</span></label></div></fieldset>
+<div class="f" data-f="timeline"><label for="fTime">Preferred timeline</label><select id="fTime" name="timeline" aria-describedby="e-timeline"><option value="">Choose one</option></select><p class="err" id="e-timeline"></p></div>
+<div class="f w" data-f="message"><label for="fMsg">Message<span class="opt">optional</span></label><textarea id="fMsg" name="message" maxlength="2000" rows="4"></textarea></div>
+<div class="f w" data-f="consent"><label class="agree" for="fOk"><input id="fOk" name="consent" type="checkbox" aria-describedby="e-consent"><span>I agree that the RubbleRun team may contact me about this request.</span></label><p class="err" id="e-consent"></p></div>
+<div class="f w send"><button class="btn p" type="submit" id="fSend">Send request</button><p class="stored">We store what you enter here so the team can reply to you. Only the RubbleRun team can read it, and nothing is shared outside the team.</p></div>
+</div>
+</form>
+<div id="done" hidden>
+<h3 id="doneT" tabindex="-1"></h3>
+<div class="refno" id="doneRef"></div>
+<p class="lead" id="doneP"></p>
+<div id="doneFallback" hidden>
+<p class="lead" id="doneMail"></p>
+<label class="vh" for="doneText">Your request as text</label><textarea class="copybox" id="doneText" readonly></textarea>
+</div>
+<dl class="sum" id="doneSum"></dl>
+<div class="cta"><button type="button" class="btn p" id="doneCopy">Copy my request</button><button type="button" class="btn" id="doneAgain">Send another request</button></div>
+<p class="stored" id="doneCopied" role="status" style="margin-top:12px"></p>
+</div>
+</div>
+</div>
 </section>
 
-<!-- --------------------------------------------------------------- product -->
-<section class="pad" id="product" style="background:var(--bg-2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
-  <div class="wrap split">
-    <div class="reveal">
-      <img src="img/side.jpg" alt="Side view of the prototype showing the four suspension legs" width="1024" height="768">
-    </div>
-    <div class="reveal d1">
-      <p class="kicker">The robot</p>
-      <h2>One leg per wheel, and each leg has two motors.</h2>
-      <p class="body">
-        Every wheel hangs from a closed five-bar linkage: the chassis acts as the
-        fixed link, two 50 mm cranks are driven by servos 60 mm apart, and two
-        105 mm couplers meet at the axle. Because the loop must close, the axle
-        can only sit between 55 mm and 155 mm from a servo axis. That limit comes
-        from the metal, so the working envelope is known before the software does
-        anything.
-      </p>
-      <ul class="speclist">
-        <li><span>Chassis</span><b>475 × 250 mm</b></li>
-        <li><span>Width, legs included</span><b>310 mm</b></li>
-        <li><span>Mass, no payload</span><b>3.6 kg</b></li>
-        <li><span>Payload</span><b>3 kg</b></li>
-        <li><span>Ride height</span><b>100–180 mm</b></li>
-        <li><span>Axle reach, either axis</span><b>55–155 mm</b></li>
-        <li><span>Drive</span><b>8 bus servos + 4 CAN wheels</b></li>
-        <li><span>Sensing</span><b>IMU, camera, GPS, sound</b></li>
-      </ul>
-    </div>
-  </div>
+<section class="band model" id="order-book" hidden>
+<div class="in">
+<h2>Order book</h2>
+<p class="lede">Team only. Every request sent through this page, newest first. Visitors never see this section.</p>
+<p class="note" id="bNote" hidden></p>
+<div class="bsum">
+<figure class="fig"><h3 id="bFunT">No requests yet</h3><p class="sub">How far requests have moved, from New to Pilot running.</p><div class="hb" id="bFun"></div><p class="src" id="bClosed"></p></figure>
+<figure class="fig"><h3 id="bOrgT">Who is asking</h3><p class="sub">Requests by organization type.</p><div class="hb" id="bOrg"></div></figure>
+<figure class="fig"><h3>Pre-seed goal: 3 rescue team trials</h3><span class="bignum" id="bTrialN">0 of 3</span><p class="sub">requests are at Pilot running.</p><div class="trial" id="bTrial" role="img" aria-label="Pilot trials running out of 3"><i></i><i></i><i></i></div></figure>
+</div>
+<ul class="rows" id="bRows"></ul>
+<p class="empty" id="bEmpty">No requests yet. New requests appear here as soon as they are sent.</p>
+</div>
 </section>
 
-<!-- ------------------------------------------------------------------ demo -->
-<section class="pad demo" id="demo">
-  <div class="wrap">
-    <div class="sec-head reveal">
-      <p class="kicker">How it moves</p>
-      <h2>Three motions, drawn from the real geometry.</h2>
-      <p class="body">
-        The animation below solves the same linkage equations as the robot, at
-        the same link lengths. Nothing here is a render: the crank angles produce
-        the wheel position, not the other way round.
-      </p>
-    </div>
-    <div class="demo-grid">
-      <div class="reveal">
-        <div class="canvas-card">
-          <div class="demo-bar">
-            <button class="pill on" data-mode="height">Ride height</button>
-            <button class="pill" data-mode="swing">Fore and aft</button>
-            <button class="pill" data-mode="ground">Uneven ground</button>
-          </div>
-          <canvas id="leg"></canvas>
-          <div class="readout">
-            <div><span id="ro-la">Ride height</span><b id="ro-a">180<em>mm</em></b></div>
-            <div><span id="ro-lb">Crank, from vertical</span><b id="ro-b">21<em>deg</em></b></div>
-          </div>
-        </div>
-      </div>
-      <div class="reveal d1">
-        <h3>Ride height</h3>
-        <p class="body">
-          Turning both cranks outward lowers the chassis. The full working range
-          is 100 mm to 180 mm measured from the servo axis to the ground, and the
-          wheel stays on the leg centre line the whole way, so it does not scrub
-          sideways against a wall.
-        </p>
-        <h3 style="margin-top:30px">Fore and aft</h3>
-        <p class="body">
-          Offsetting the two cranks swings the axle along the chassis instead of
-          lifting it, which is how a wheel is placed around an obstacle. The
-          motion trades a little height for position, about 16 mm over the full
-          swing.
-        </p>
-        <h3 style="margin-top:30px">Uneven ground</h3>
-        <p class="body">
-          This is the point of the whole mechanism. The floor rises and falls, and
-          each leg extends or retracts so its wheel stays on the ground while the
-          body stays level. A tilt sensor feeds the error, and the controller
-          turns it into a height for each corner roughly every 35 ms.
-        </p>
-      </div>
-    </div>
-  </div>
+<section class="band paper" id="brand">
+<div class="in">
+<h2>Our brand</h2>
+<p class="lede">Two worlds tell our story: the dark, dusty rubble where survivors wait, and the bright workshop where we build. One warm orange connects them. It is the robot's headlight, the first light a survivor sees.</p>
+<div class="logos">
+<div class="logo-tile d"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#mark"/></svg><div><div class="wm">RubbleRun</div><div class="tg">The robot takes the risk.</div></div></div>
+<div class="logo-tile l"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#mark"/></svg><div><div class="wm">RubbleRun</div><div class="tg">Logo on orange</div></div></div>
+</div>
+<p class="small" style="margin-top:12px">The mark: two concrete slabs with a narrow gap between them, and a headlight shining through it.</p>
+<h3 class="sec">Colour</h3>
+<div class="sw">
+<div><i style="background:#ff6a13"></i><p><b>Headlight orange</b>#FF6A13</p></div>
+<div><i style="background:#0f1113"></i><p><b>Void black</b>#0F1113</p></div>
+<div><i style="background:#3a4046"></i><p><b>Slab grey</b>#3A4046</p></div>
+<div><i style="background:#8a9198"></i><p><b>Concrete</b>#8A9198</p></div>
+<div><i style="background:#f3f2ee"></i><p><b>Workshop white</b>#F3F2EE</p></div>
+</div>
+<div class="spec">
+<div class="card"><div class="aa">Aa</div><h3 style="margin-top:14px">Archivo ExtraBold</h3><p>Headlines and numbers, set tight and in capitals. Archivo Regular carries the reading text.</p></div>
+<div class="card"><div class="aa mono">Aa</div><h3 style="margin-top:14px">DM Mono</h3><p>Labels, measurements and sources. Small, even and exact.</p></div>
+</div>
+<div class="voice">
+<div class="card"><h3>Our voice</h3><ul><li>Serious and hopeful</li><li>Short, plain sentences</li><li>Every claim shown, not just said</li><li>Untested specs say "designed to"</li></ul></div>
+<div class="card"><h3>We avoid</h3><ul><li>Hype, jokes and exclamation marks</li><li>Real disaster images of victims</li><li>Mocking other tools</li><li>Promising what we have not tested</li></ul></div>
+</div>
+</div>
 </section>
 
-<!-- -------------------------------------------------------------- evidence -->
-<section class="pad" id="evidence">
-  <div class="wrap">
-    <div class="sec-head reveal">
-      <p class="kicker">Evidence</p>
-      <h2>What the trials actually measured.</h2>
-      <p class="body">
-        Four sets of tests on the finished prototype: four slope angles, three
-        obstacle passes, 300 detection attempts and eight buzzer distances. The
-        numbers below are reported in the accompanying paper, not projections.
-      </p>
-    </div>
-    <div class="evidence">
-      <div class="stat reveal">
-        <b><span data-count="0.64" data-dec="2">0</span><em>deg</em></b>
-        <p>Largest mean pitch error from 5 to 20 degrees of slope, so the body stayed near its reference attitude.</p>
-      </div>
-      <div class="stat reveal d1">
-        <b><span data-count="101.1" data-dec="1">0</span><em>deg</em></b>
-        <p>Pitch excursion the suspension absorbed on the wooden obstacle course, 63 percent above the steepest slope.</p>
-      </div>
-      <div class="stat reveal d2">
-        <b><span data-count="85.3" data-dec="1">0</span><em>%</em></b>
-        <p>Effective detection at 1 to 5 m, against 44.0 percent at 10 to 20 m, which sets the working search band.</p>
-      </div>
-      <div class="stat reveal d3">
-        <b><span data-count="55.2" data-dec="1">0</span><em>dB</em></b>
-        <p>Alarm level still clearly audible at 20 m, so a survivor can be found by sound when the camera fails.</p>
-      </div>
-    </div>
-    <p class="foot-note reveal">
-      Slope records: four runs at nominal 5, 10, 15 and 20 degrees. Obstacle
-      records: three out-and-back passes over layered wooden panels. Detection:
-      300 attempts across six distances and five target counts. Buzzer: eight
-      distances in a quiet room, 55.2 dB at the 20 m endpoint.
-    </p>
-  </div>
-</section>
-
-<!-- --------------------------------------------------------------- gallery -->
-<section class="pad" id="gallery" style="background:var(--bg-2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
-  <div class="wrap">
-    <div class="sec-head reveal">
-      <p class="kicker">The build</p>
-      <h2>Printed, wired, and driven.</h2>
-      <p class="body">
-        The prototype is a printed frame around a machined chassis plate, with
-        eight bus servos driving the legs and four independent wheel motors on a
-        separate bus.
-      </p>
-    </div>
-    <div class="grid-gallery">
-      <div class="shot span3 reveal"><img src="img/three-quarter.jpg" alt="Three-quarter view of the prototype" loading="lazy"></div>
-      <div class="shot span3 reveal d1"><img src="img/above.jpg" alt="High three-quarter view showing the printed cage" loading="lazy"></div>
-      <div class="shot span2 reveal"><img src="img/side-low.jpg" alt="Low side view with the legs extended" loading="lazy"></div>
-      <div class="shot span2 reveal d1"><img src="img/above-left.jpg" alt="View from the left showing the electronics bay" loading="lazy"></div>
-      <div class="shot span2 reveal d2"><img src="img/leg-detail.jpg" alt="Close-up of one leg and its wheel" loading="lazy"></div>
-    </div>
-  </div>
-</section>
-
-<!-- ------------------------------------------------------------------ team -->
-<section class="pad" id="team">
-  <div class="wrap">
-    <div class="sec-head reveal">
-      <p class="kicker">The team</p>
-      <h2>Five people, one machine.</h2>
-      <p class="body">
-        RubbleRun is built by a student team entering the Conrad Challenge. Design,
-        fabrication, firmware and testing were carried out in school.
-      </p>
-    </div>
+<section class="band" id="team">
+  <div class="in">
+    <h2>The team</h2>
+    <p class="lede">We are students entering the Conrad Challenge 2026-27. We asked a simple question: what if the first thing to reach a survivor was a robot cheap enough to risk?</p>
     <div class="team">
-      <div class="member reveal">
-        <div class="avatar">AY</div>
-        <b>Andy Yoshizawa</b>
-        <span>Founder and CEO</span>
-        <div class="role-pending">—</div>
-      </div>
-      <div class="member reveal d1">
-        <div class="avatar">SZ</div>
-        <b>Selina Zhang</b>
-        <span>Founding team</span>
-        <div class="role-pending">role to be assigned</div>
-      </div>
-      <div class="member reveal d2">
-        <div class="avatar">BH</div>
-        <b>Bella Huang</b>
-        <span>Founding team</span>
-        <div class="role-pending">role to be assigned</div>
-      </div>
-      <div class="member reveal d3">
-        <div class="avatar">MF</div>
-        <b>Macario Feng</b>
-        <span>Founding team</span>
-        <div class="role-pending">role to be assigned</div>
-      </div>
-      <div class="member reveal d3">
-        <div class="avatar">ZZ</div>
-        <b>Zayan Zhou</b>
-        <span>Founding team</span>
-        <div class="role-pending">role to be assigned</div>
-      </div>
+      <div class="tm"><div class="av">AY</div><h3>Andy Yoshizawa</h3><p class="role">Chief Executive Officer</p><p>Sets the direction, owns the pitch and the submission, and answers for the whole machine.</p></div>
+      <div class="tm"><div class="av">ZZ</div><h3>Zayan Zhou</h3><p class="role">Chief Financial Officer</p><p>Unit economics, the five-year model and the funding plan.</p></div>
+      <div class="tm"><div class="av">BH</div><h3>Bella Huang</h3><p class="role">Chief Technology Officer</p><p>Leads the technical stack: five-link legs, firmware and the sensing system.</p></div>
+      <div class="tm"><div class="av">MF</div><h3>Macario Feng</h3><p class="role">Chief Operating Officer</p><p>Build, print, assembly, test rigs and the schedule that gets it finished.</p></div>
+      <div class="tm"><div class="av">SZ</div><h3>Selina Zhang</h3><p class="role">Chief Marketing Officer</p><p>Market research, the website, outreach to rescue teams and media.</p></div>
     </div>
+    <span class="note">Photographs of the individual team members are still to be added.</span>
   </div>
 </section>
 
-<!-- --------------------------------------------------------------- contact -->
-<section class="pad contact" id="contact">
-  <div class="wrap contact-grid">
-    <div class="reveal">
-      <p class="kicker">Contact</p>
-      <h2>Ask us anything about it.</h2>
-      <p class="body">
-        We are happy to walk through the geometry, the control loop or the test
-        data in detail, and to demonstrate the robot moving.
-      </p>
-      <a class="btn btn-primary" href="mailto:team@example.com" style="margin-top:8px">team@example.com</a>
-    </div>
-    <ul class="kv reveal d1">
-      <li><span>Company</span><b>RubbleRun</b></li>
-      <li><span>Category</span><b>Safety &amp; Security</b></li>
-      <li><span>Entry</span><b>Conrad Challenge 2026–2027</b></li>
-      <li><span>Prototype</span><b>Built and driven</b></li>
-      <li><span>Paper</span><b>Four experimental studies</b></li>
-    </ul>
-  </div>
+<section class="band closer">
+<div class="in">
+<h2>It does not replace rescuers. It helps them decide faster.</h2>
+<p class="lede" style="margin-top:10px">RubbleRun is an expendable scout for the last 10 meters. It takes the risk so they do not have to.</p>
+<div class="cta"><a class="btn p" href="#robot">See how it works</a><a class="btn" href="#order">Request a pilot</a></div>
+</div>
 </section>
 
 <footer>
-  <div class="wrap">
-    <span>© 2026 RubbleRun. Student project.</span>
-    <span>Photographs of the working prototype, unretouched.</span>
-  </div>
-</footer>
-
-<div class="lightbox">
-  <button class="close" aria-label="Close">×</button>
-  <img src="" alt="">
+<div class="in">
+<span>Conrad Challenge 2026-27 entry</span>
+<span>The robot takes the risk.</span>
+<a href="#top">Back to top</a>
 </div>
+<div class="giant" aria-hidden="true">RubbleRun</div>
+</footer>
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const usd=n=>'$'+Math.round(n).toLocaleString('en-US');
+const RR_ICON=`<svg viewBox="0 0 60 40" aria-hidden="true"><rect x="6" y="8" width="44" height="12" rx="3" fill="#ff6a13"/><circle cx="50" cy="14" r="3" fill="#fff4ea"/><path d="M14 20L10 28M42 20L46 28" stroke="#ff6a13" stroke-width="3"/><circle cx="10" cy="31" r="6" fill="#0f1113" stroke="#ff6a13" stroke-width="2.5"/><circle cx="46" cy="31" r="6" fill="#0f1113" stroke="#ff6a13" stroke-width="2.5"/></svg>`;
 
-<script src="js/leg.js"></script>
-<script src="js/site.js"></script>
+/* hero scene */
+const sc=$('scene');
+const fit=()=>{const W=sc.clientWidth,n=W<760,vx=n?380:0,vw=n?820:1200;sc.setAttribute('viewBox',`${vx} 280 ${vw} 360`);sc.style.height=Math.min(W*360/vw,420)+'px'};
+const scro=new ResizeObserver(fit);scro.observe(document.body);fit();
+let s=7;const rnd=()=>(s=s*16807%2147483647)/2147483647;
+$('dust').innerHTML=Array.from({length:70},()=>`<circle cx="${(rnd()*1200).toFixed(0)}" cy="${(300+rnd()*170).toFixed(0)}" r="${(rnd()*1.8+.4).toFixed(1)}"/>`).join('');
+
+/* comparison data: the same 8 tools feed the table, the jobs grid and the weight bars */
+const tools=[
+{n:'RubbleRun',k:'rr',us:1,g:'Yes, 10 cm gaps',f:'Yes, onboard',d:'Yes, 3 kg',w:3.6,c:'15 cm',p:'4,500 target'},
+{n:'Throwbot 2',k:'throw',g:'Yes',f:'Partly',d:'No',w:0.6,c:'5 cm',p:'Not published'},
+{n:'FirstLook 110',k:'track',g:'Yes',f:'Partly',d:'No',w:3.0,c:'17.8 cm',p:'Est. tens of thousands'},
+{n:'Thermal drone (DJI Matrice 4T)',k:'drone',g:'No, cannot fly inside',f:'Yes, from above',d:'No',w:1.2,c:'Flies',p:'7,299'},
+{n:'Search dog team',k:'dog',g:'Partly',f:'Yes, by scent',d:'No',w:null,c:'Excellent',p:'About 60,000'},
+{n:'Boston Dynamics Spot',k:'quad',g:'No, 50 cm wide',f:'Partly',d:'Yes, 20 kg',w:33.8,c:'30 cm',p:'About 74,500'},
+{n:'ANYmal D',k:'quad',g:'No, needs 60 cm',f:'Partly',d:'Yes, 10 kg',w:50,c:'25 cm',p:'Est. 150,000+'},
+{n:'Unitree B2',k:'quad',g:'No, 45 cm wide',f:'Partly',d:'Yes, 40 kg',w:60,c:'40 cm',p:'76,900'}];
+const short=n=>n.replace(/ \(.*\)/,'').replace('Boston Dynamics ','');
+const cl=v=>v.startsWith('Yes')?'y':v.startsWith('No')?'no':'pt';
+const L=['','Gets in a tight void','Finds the survivor','Delivers supplies','Weight','Climbs','Price (USD)'];
+$('cmp').innerHTML=tools.map(t=>`<tr class="${t.us?'us':''}"><td><strong>${t.n}</strong></td><td data-l="${L[1]}" class="${cl(t.g)}">${t.g}</td><td data-l="${L[2]}" class="${cl(t.f)}">${t.f}</td><td data-l="${L[3]}" class="${cl(t.d)}">${t.d}</td><td data-l="${L[4]}" class="n">${t.w==null?'25 to 40 kg dog':t.w+' kg'}</td><td data-l="${L[5]}" class="n">${t.c}</td><td data-l="${L[6]}" class="n">${t.p}</td></tr>`).join('');
+$('fleet').innerHTML=RR_ICON.repeat(4);
+
+/* interactive model */
+const st={e:105,t:8,lv:1,m:'pod'};
+const R=34,HALF=115,D=22,L1=62,L2=112,CX=320,GY=322;
+const svg=$('bot');
+const P=(x,y)=>x.toFixed(1)+' '+y.toFixed(1);
+function leg(S,u,A){
+  const pts=[];
+  [[-1,1],[1,-1]].forEach(([side,sg])=>{
+    const Px=S.x+side*D*u.x,Py=S.y+side*D*u.y;
+    const dx=A.x-Px,dy=A.y-Py,r=Math.hypot(dx,dy);
+    const b=Math.atan2(dy,dx),a=Math.acos(Math.max(-1,Math.min(1,(L1*L1+r*r-L2*L2)/(2*L1*r))));
+    const ang=b+sg*a;const K={x:Px+L1*Math.cos(ang),y:Py+L1*Math.sin(ang)};
+    pts.push({P:{x:Px,y:Py},K});
+  });
+  return pts.map(q=>`<path d="M${P(q.P.x,q.P.y)} L${P(q.K.x,q.K.y)} L${P(A.x,A.y)}" stroke="#f3f2ee" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M${P(q.P.x,q.P.y)} L${P(q.K.x,q.K.y)}" stroke="#ff6a13" stroke-width="7" stroke-linecap="round"/><circle cx="${q.K.x.toFixed(1)}" cy="${q.K.y.toFixed(1)}" r="4" fill="#0f1113" stroke="#f3f2ee" stroke-width="2"/><circle cx="${q.P.x.toFixed(1)}" cy="${q.P.y.toFixed(1)}" r="7" fill="#0f1113" stroke="#ff6a13" stroke-width="2.5"/>`).join('');
+}
+function wheel(A,rot){
+  return `<g transform="translate(${P(A.x,A.y)}) rotate(${rot})"><circle r="${R}" fill="#0f1113" stroke="#f3f2ee" stroke-width="6"/>${[0,60,120,180,240,300].map(k=>`<rect x="-4" y="${-R-6}" width="8" height="8" rx="2" fill="#f3f2ee" transform="rotate(${k})"/>`).join('')}<circle r="14" fill="#0f1113" stroke="#f3f2ee" stroke-width="2"/><circle r="4" fill="#f3f2ee"/></g>`;
+}
+const mods={
+pod:`<rect x="150" y="-34" width="46" height="40" rx="6" fill="#ff6a13"/><rect x="156" y="-28" width="34" height="6" rx="2" fill="#0f1113" opacity=".35"/><path d="M173 -14C168 -6 168 -1 173 2C178 -1 178 -6 173 -14Z" fill="#fff4ea"/>`,
+cam:`<rect x="150" y="-20" width="20" height="26" rx="4" fill="#f3f2ee"/><rect x="156" y="-96" width="8" height="78" rx="3" fill="#f3f2ee"/><rect x="146" y="-118" width="40" height="26" rx="6" fill="#0f1113" stroke="#ff6a13" stroke-width="2"/><circle cx="176" cy="-105" r="7" fill="#0f1113" stroke="#ff6a13" stroke-width="2"/>`,
+mic:`<rect x="150" y="-26" width="26" height="32" rx="5" fill="#f3f2ee"/><circle cx="182" cy="-10" r="6" fill="#ff6a13"/><path d="M194 -24Q204 -10 194 4M204 -32Q218 -10 204 12M214 -40Q232 -10 214 20" stroke="#ff6a13" stroke-width="3" fill="none" stroke-linecap="round" opacity=".8"/>`};
+function draw(){
+  const th=st.t*Math.PI/180,tn=Math.tan(th);
+  const gy=x=>GY+(x-CX)*tn;
+  const n={x:Math.sin(th),y:-Math.cos(th)};
+  let Sr,Sf,Ar,Af,dr,df,note='';
+  if(st.lv){
+    const xr=CX-HALF,xf=CX+HALF;
+    Ar={x:xr,y:gy(xr)-R/Math.cos(th)};Af={x:xf,y:gy(xf)-R/Math.cos(th)};
+    const sy=(Ar.y+Af.y)/2-st.e;
+    dr=Ar.y-sy;df=Af.y-sy;
+    const cr=Math.max(55,Math.min(155,dr)),cf=Math.max(55,Math.min(155,df));
+    if(cr!==dr||cf!==df)note='Leg at its limit, small tilt remains';
+    dr=cr;df=cf;
+    Sr={x:xr,y:Ar.y-dr};Sf={x:xf,y:Af.y-df};
+  }else{
+    const u={x:Math.cos(th),y:Math.sin(th)};
+    const Gr={x:CX-HALF*u.x,y:GY-HALF*u.y},Gf={x:CX+HALF*u.x,y:GY+HALF*u.y};
+    Ar={x:Gr.x+R*n.x,y:Gr.y+R*n.y};Af={x:Gf.x+R*n.x,y:Gf.y+R*n.y};
+    dr=df=st.e;
+    Sr={x:Ar.x+dr*n.x,y:Ar.y+dr*n.y};Sf={x:Af.x+df*n.x,y:Af.y+df*n.y};
+  }
+  const phi=Math.atan2(Sf.y-Sr.y,Sf.x-Sr.x),u={x:Math.cos(phi),y:Math.sin(phi)};
+  const C={x:(Sr.x+Sf.x)/2,y:(Sr.y+Sf.y)/2},deg=phi*180/Math.PI;
+  const gl=-400,gr=1040;
+  let rocks='';s=11;for(let i=0;i<14;i++){const x=-40+i*52+rnd()*20,w=20+rnd()*26,h=8+rnd()*12;rocks+=`<path d="M${P(x,gy(x)+4)} L${P(x+w*.2,gy(x)-h+6)} L${P(x+w*.8,gy(x+w)-h*.7+6)} L${P(x+w,gy(x+w)+4)}Z" fill="#2b2f33" opacity=".7"/>`}
+  svg.innerHTML=`<defs><linearGradient id="bm2" x1="0" x2="1"><stop offset="0" stop-color="#ff6a13" stop-opacity=".55"/><stop offset="1" stop-color="#ff6a13" stop-opacity="0"/></linearGradient><clipPath id="cupc"><path d="M-62 -70 L-58 -40 L-30 -40 L-26 -70Z"/></clipPath></defs>
+  <path d="M${P(gl,gy(gl))} L${P(gr,gy(gr))} L${gr} 600 L${gl} 600Z" fill="#17191c"/>${rocks}
+  <path d="M${P(gl,gy(gl))} L${P(gr,gy(gr))}" stroke="#ff6a13" stroke-width="2"/>
+  ${wheel(Ar,st.e*3)}${wheel(Af,st.e*3)}
+  ${leg(Sr,u,Ar)}${leg(Sf,u,Af)}
+  <g transform="translate(${P(C.x,C.y)}) rotate(${deg.toFixed(2)})">
+    <path d="M196 -16 L420 -70 L420 60 L196 -4Z" fill="url(#bm2)"/>
+    <rect x="-150" y="-40" width="300" height="52" rx="10" fill="#0f1113" stroke="#f3f2ee" stroke-width="2"/>
+    <rect x="-136" y="-30" width="120" height="8" rx="3" fill="#ff6a13"/>
+    <text x="-136" y="2" fill="#f3f2ee" font-size="13" font-family="Archivo,sans-serif" font-weight="800">RUBBLERUN</text>
+    ${mods[st.m]}
+    <circle cx="${st.m==='pod'?196:st.m==='cam'?170:176}" cy="-10" r="7" fill="#ff6a13"/><circle cx="${st.m==='pod'?196:st.m==='cam'?170:176}" cy="-10" r="3" fill="#fff4ea"/>
+    <path d="M-62 -70 L-58 -40 L-30 -40 L-26 -70" fill="rgba(255,255,255,.08)" stroke="#f3f2ee" stroke-width="2"/>
+    <g clip-path="url(#cupc)"><g transform="translate(-44 -58) rotate(${(-deg).toFixed(2)})"><rect x="-40" y="0" width="80" height="40" fill="#f3f2ee" opacity=".75"/></g></g>
+  </g>`;
+  const bt=Math.abs(deg)<.05?0:deg;
+  $('rTilt').textContent=Math.abs(bt).toFixed(1)+'°';
+  $('rRear').textContent=Math.round(dr)+' mm';$('rFront').textContent=Math.round(df)+' mm';
+  $('rNote').textContent=note;
+  $('extV').textContent=st.e+' mm';$('tiltV').textContent=st.t+'°';
+}
+$('ext').addEventListener('input',e=>{st.e=+e.target.value;draw()});
+$('tilt').addEventListener('input',e=>{st.t=+e.target.value;draw()});
+/* a segmented toggle: returns nothing, calls back with the pressed value */
+const seg=(id,fn)=>$(id).addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$(id).querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));fn(b.dataset.v)});
+seg('lvl',v=>{st.lv=+v;draw()});seg('mod',v=>{st.m=v;draw()});
+draw();
+
+/* the nav marks the section on screen */
+{const nl=$('navlinks');
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;
+  nl.querySelectorAll('a').forEach(a=>{const on=a.getAttribute('href')==='#'+e.target.id;
+    if(on){a.setAttribute('aria-current','true');nl.scrollTo({left:a.offsetLeft-(nl.clientWidth-a.offsetWidth)/2})}
+    else a.removeAttribute('aria-current')})}),{rootMargin:'-45% 0px -50% 0px'});
+document.querySelectorAll('section[id],header[id]').forEach(s=>io.observe(s))}
+
+/* ---------- infographics ----------
+   RubbleRun is headlight orange, every other item concrete grey.
+   A dashed or hollow mark is a design target; a solid one is measured or published. */
+const SURF='#0f1113',GREY='rgba(243,242,238,.4)',GRID='rgba(255,106,19,.2)',OTHER='#8a9198',OR='#ff6a13';
+
+/* one shared tooltip: data-tip="value|label", shown on hover, tap and keyboard focus */
+const tip=$('tip');let tipFor=null;
+function showTip(el){
+  const [v,l]=el.dataset.tip.split('|');
+  tip.textContent='';const b=document.createElement('b');b.textContent=v;tip.append(b);
+  if(l)tip.append(l);
+  tip.hidden=false;
+  const r=el.getBoundingClientRect(),tw=tip.offsetWidth,th=tip.offsetHeight;
+  let x=Math.max(8,Math.min(innerWidth-tw-8,r.left+r.width/2-tw/2)),y=r.top-th-10;
+  if(y<8)y=r.bottom+10;
+  tip.style.left=x+'px';tip.style.top=y+'px';tipFor=el;
+}
+function hideTip(){tip.hidden=true;tipFor=null}
+document.addEventListener('pointerover',e=>{const m=e.target.closest('[data-tip]');if(m)showTip(m);else if(tipFor&&e.pointerType==='mouse')hideTip()});
+document.addEventListener('focusin',e=>{const m=e.target.closest('[data-tip]');if(m)showTip(m)});
+document.addEventListener('focusout',hideTip);
+document.addEventListener('click',e=>{const m=e.target.closest('[data-tip]');if(m)showTip(m);else hideTip()});
+addEventListener('scroll',hideTip,{passive:true});
+
+/* redraw an SVG chart at its container's real width */
+function onSize(el,fn){let w=0,h=0;new ResizeObserver(()=>{const n=Math.round(el.clientWidth),m=Math.round(el.clientHeight);if(n>0&&(n!==w||m!==h)){w=n;h=m;fn(n,m)}}).observe(el)}
+const f1=n=>n.toFixed(1);
+
+/* horizontal bars. rows: {n, v, label, us, tg, tip} */
+function hbars(el,rows,max){
+  el.innerHTML=rows.map(r=>`<div class="r${r.us?' us':''}${r.tg?' tg':''}" data-tip="${esc(r.tip)}"><span>${esc(r.n)}</span><span class="t"><i style="width:${(r.v/max*100).toFixed(2)}%"></i></span><b>${esc(r.label)}</b></div>`).join('');
+}
+
+/* 1. how small a gap each tool needs */
+onSize($('gGap'),W=>{
+  const nar=W<520,lw=nar?0:118,x0=lw,pw=W-lw-1,k=pw/64,rh=nar?60:44,h=24;
+  const sw=45*k,sh=sw*.305,sy=nar?42:26,top=sy+sh+26;
+  const rows=[{n:'RubbleRun',cm:10,us:1,t:'design target'},{n:'Unitree B2',cm:45,t:'body width'},{n:'Spot',cm:50,t:'body width'},{n:'ANYmal D',cm:60,t:'needed to pass'}];
+  const H=top+rows.length*rh+(nar?0:-8)+30,x60=x0+60*k;
+  let o=`<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="Scale drawing. RubbleRun is designed for a 10 centimetre opening. Unitree B2 is 45 centimetres wide, Spot 50, and ANYmal D needs 60. A person's shoulders are drawn for scale.">`;
+  o+=`<text x="${x0}" y="12">A person's shoulders,</text><text x="${x0}" y="27">drawn for scale</text>`;
+  o+=`<path transform="translate(${f1(x0)} ${sy}) scale(${(sw/100).toFixed(4)})" vector-effect="non-scaling-stroke" d="M0 30.5 V24 C0 19 18 17 36 16 L43 15 V13 A8.5 8.5 0 1 1 57 13 V15 L64 16 C82 17 100 19 100 24 V30.5" fill="none" stroke="${OTHER}" stroke-width="2" stroke-linejoin="round"/>`;
+  o+=`<path d="M${f1(x60)} ${top-14} V${H-22}" stroke="${GREY}" stroke-width="1"/>`;
+  o+=`<text x="${f1(x60)}" y="${H-6}" text-anchor="end">ASTM E2801: voids are under 60 cm</text>`;
+  rows.forEach((r,i)=>{
+    const y=top+i*rh+(nar?18:0),w=r.cm*k,lab=`${r.cm} cm`,est=(lab.length+r.t.length+1)*7+22;
+    o+=nar?`<text class="v" x="0" y="${y-7}">${r.n}</text>`:`<text class="v" x="0" y="${y+16}">${r.n}</text>`;
+    o+=`<rect x="${x0}" y="${y}" width="${f1(pw)}" height="${h}" fill="rgba(243,242,238,.13)"/>`;
+    o+=r.us
+      ?`<rect x="${x0+1}" y="${y+1}" width="${f1(w-1)}" height="${h-2}" fill="#0f1113" stroke="${OR}" stroke-width="1.5" stroke-dasharray="5 4"/><circle cx="${f1(x0+w/2)}" cy="${y+h/2}" r="4.5" fill="${OR}"/>`
+      :`<rect x="${x0}" y="${y}" width="${f1(w)}" height="${h}" fill="#0f1113"/>`;
+    const out=(64-r.cm)*k>est;
+    o+=`<text x="${f1(out?x0+w+9:x0+w-9)}" y="${y+16}" text-anchor="${out?'start':'end'}"><tspan class="v">${lab}</tspan> ${r.t}</text>`;
+    o+=`<rect x="${x0}" y="${y-3}" width="${f1(pw)}" height="${h+6}" fill="transparent" data-tip="${lab}|${r.n}, ${r.t}"/>`;
+  });
+  $('gGap').innerHTML=o+'</svg>';
+});
+
+/* 2. earthquakes every year */
+$('gQuake').innerHTML='<i></i>'.repeat(100);
+
+/* 3. price against weight */
+onSize($('gScatter'),W=>{
+  const nar=W<520,H=nar?350:340,l=46,r=16,t=26,b=44,pw=W-l-r,ph=H-t-b;
+  const lx=v=>l+Math.log10(v)/2*pw;                         /* 1 to 100 kg */
+  const Y0=Math.log10(2000),Y1=Math.log10(150000);
+  const ly=v=>t+(Y1-Math.log10(v))/(Y1-Y0)*ph;               /* $2,000 to $150,000 */
+  const pts=[
+   {n:'RubbleRun',w:3.6,p:4500,us:1,d:[12,4,'start'],tp:'$4,500 target'},
+   {n:'DJI Matrice 4T',w:1.2,p:7299,d:[11,-9,'start']},
+   {n:'Sarcos Guardian S',w:6,p:60000,d:nar?[0,22,'middle']:[0,-13,'middle'],tp:'About $60,000'},
+   {n:'Spot',w:33.8,p:74500,d:[-11,5,'end'],tp:'About $74,500'},
+   {n:'Unitree B2',w:60,p:76900,d:[-4,24,'middle']},
+   {n:'Unitree B2-W',w:85,p:88900,d:[6,-13,'end']}];
+  let o=`<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="Scatter plot of price against weight for six rescue tools. RubbleRun, at 3.6 kilograms and a 4,500 dollar target price, is the only one under 10 kilograms and under 5,000 dollars.">`;
+  [3000,10000,30000,100000].forEach(v=>{o+=`<path d="M${l} ${f1(ly(v))} H${W-r}" stroke="${GRID}"/><text x="${l-8}" y="${f1(ly(v)+4)}" text-anchor="end">$${v/1000}K</text>`});
+  [1,3,10,30,100].forEach(v=>{o+=`<path d="M${f1(lx(v))} ${t} V${t+ph}" stroke="${GRID}"/><text x="${f1(lx(v))}" y="${t+ph+17}" text-anchor="${v===100?'end':'middle'}">${v} kg</text>`});
+  o+=`<rect x="${l}" y="${f1(ly(5000))}" width="${f1(lx(10)-l)}" height="${f1(t+ph-ly(5000))}" fill="rgba(255,106,19,.14)"/>`;
+  o+=`<text class="s" x="${l+8}" y="${t+ph-9}" style="fill:${OR}">Under 10 kg and under $5,000</text>`;
+  o+=`<text class="s" x="${W-r}" y="${H-6}" text-anchor="end">Weight</text><text class="s" x="0" y="11">Price</text>`;
+  pts.forEach(p=>{
+    const x=lx(p.w),y=ly(p.p);
+    o+=p.us?`<circle cx="${f1(x)}" cy="${f1(y)}" r="6.5" fill="${SURF}" stroke="${OR}" stroke-width="3"/>`
+           :`<circle cx="${f1(x)}" cy="${f1(y)}" r="6" fill="${OTHER}" stroke="${SURF}" stroke-width="2"/>`;
+    o+=`<text class="v${nar?' s':''}" x="${f1(x+p.d[0])}" y="${f1(y+p.d[1])}" text-anchor="${p.d[2]}">${p.n}</text>`;
+  });
+  pts.forEach(p=>{o+=`<circle cx="${f1(lx(p.w))}" cy="${f1(ly(p.p))}" r="14" fill="transparent" tabindex="0" role="img" aria-label="${p.n}: ${p.tp||usd(p.p)}, ${p.w} kg" data-tip="${p.tp||usd(p.p)}|${p.n}, ${p.w} kg"/>`});
+  $('gScatter').innerHTML=o+'</svg>';
+});
+
+/* 4. payload for its size */
+hbars($('gPay'),[
+ {n:'RubbleRun',v:.83,us:1,tg:1,d:'3 kg on 3.6 kg, design target'},{n:'Sarcos Guardian S',v:.75,d:'4.5 kg on 6 kg'},{n:'Unitree B2',v:.67,d:'40 kg on 60 kg'},
+ {n:'Spot',v:.60,d:'20.4 kg on 33.8 kg'},{n:'Unitree B2-W',v:.47,d:'40 kg on about 85 kg'},{n:'DEEP X30 Pro',v:.34,d:'20 kg on 59 kg'},
+ {n:'ANYmal D',v:.20,d:'10 to 15 kg on 50 kg'},{n:'Throwbot 2',v:0,d:'carries nothing'}
+].map(r=>({n:r.n,v:r.v,us:r.us,tg:r.tg,label:r.v.toFixed(2).replace(/^0\.00$/,'0'),tip:r.v.toFixed(2).replace(/^0\.00$/,'0')+'|'+r.n+': '+r.d})),.83);
+
+/* weight bars */
+hbars($('wbars'),tools.filter(t=>t.w!=null).sort((a,b)=>a.w-b.w).map(t=>({n:short(t.n),v:t.w,us:t.us,label:t.w+' kg',tip:t.w+' kg|'+short(t.n)+(t.us?', measured':'')})),60);
+
+/* 5. get in, find, deliver */
+const glyph=v=>{const c=cl(v),id=c==='y'?'gy':c==='pt'?'gp':'gn',w=c==='y'?'Yes':c==='pt'?'Partly':'No';return `<span data-tip="${w}|${esc(v)}"><svg class="g" role="img" aria-label="${esc(v)}"><use href="#${id}"/></svg></span>`};
+$('gJobs').innerHTML=tools.map(t=>`<tr class="${t.us?'us':''}"><th scope="row"><span><svg class="ic" aria-hidden="true"><use href="#i-${t.k}"/></svg>${esc(short(t.n))}</span></th><td>${glyph(t.g)}</td><td>${glyph(t.f)}</td><td>${glyph(t.d)}</td></tr>`).join('');
+
+/* 6. market growth */
+onSize($('gMarket'),W=>{
+  const nar=W<520,H=nar?300:290,l=38,r=14,t=22,b=30,pw=W-l-r,ph=H-t-b;
+  const X=y=>l+(y-2024)/9*pw,Y=v=>t+ph-v/100*ph;
+  const S=[
+   {n:'Mordor Intelligence',s:'Mordor',a:[2025,35.29],b:[2030,70.33],at:'b',d:[-8,-11,'end']},
+   {n:'Persistence',s:'Persistence',a:[2026,33.8],b:[2033,87.2],at:'b',d:[0,-12,'end']},
+   {n:'MRFR',s:'MRFR',a:[2024,25.0],b:[2030,66.9],at:'a',d:[0,-12,'start']},
+   {n:'TechSci',s:'TechSci',a:[2025,19.32],b:[2031,54.56],at:'b',d:[9,5,'start']}];
+  const at=(q,y)=>y<q.a[0]||y>q.b[0]?null:q.a[1]+(q.b[1]-q.a[1])*(y-q.a[0])/(q.b[0]-q.a[0]);
+  const up=[],lo=[];
+  for(let y=2024;y<=2033.001;y+=.25){const vs=S.map(q=>at(q,y)).filter(v=>v!=null);if(vs.length){up.push([y,Math.max(...vs)]);lo.push([y,Math.min(...vs)])}}
+  let o=`<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="Line chart of four analyst forecasts for the global search and rescue robot market, in billions of US dollars. All four rise, from between 19 and 35 billion around 2025 to between 55 and 87 billion by 2030 to 2033.">`;
+  [0,25,50,75,100].forEach(v=>{o+=`<path d="M${l} ${f1(Y(v))} H${W-r}" stroke="${v?GRID:GREY}"/><text x="${l-8}" y="${f1(Y(v)+4)}" text-anchor="end">${v?'$'+v+'B':'0'}</text>`});
+  (nar?[2024,2027,2030,2033]:[2024,2026,2028,2030,2032]).forEach(y=>{o+=`<text x="${f1(X(y))}" y="${H-8}" text-anchor="${y===2024?'start':y===2033?'end':'middle'}">${y}</text>`});
+  o+=`<path d="M${up.map(p=>f1(X(p[0]))+' '+f1(Y(p[1]))).join(' L')} L${lo.reverse().map(p=>f1(X(p[0]))+' '+f1(Y(p[1]))).join(' L')}Z" fill="rgba(138,145,152,.16)"/>`;
+  S.forEach(q=>{o+=`<path d="M${f1(X(q.a[0]))} ${f1(Y(q.a[1]))} L${f1(X(q.b[0]))} ${f1(Y(q.b[1]))}" stroke="${OTHER}" stroke-width="2" stroke-linecap="round" fill="none"/>`});
+  S.forEach(q=>{
+    [q.a,q.b].forEach(p=>{o+=`<circle cx="${f1(X(p[0]))}" cy="${f1(Y(p[1]))}" r="4.5" fill="${OTHER}" stroke="${SURF}" stroke-width="2"/>`});
+    const p=q[q.at];
+    o+=`<text class="v" x="${f1(X(p[0])+q.d[0])}" y="${f1(Y(p[1])+q.d[1])}" text-anchor="${q.d[2]}">${q.s}</text>`;
+  });
+  S.forEach(q=>{[q.a,q.b].forEach((p,i)=>{o+=`<circle cx="${f1(X(p[0]))}" cy="${f1(Y(p[1]))}" r="13" fill="transparent" tabindex="0" role="img" aria-label="${q.n}: ${p[1]} billion dollars in ${p[0]}" data-tip="$${p[1]}B|${q.n}, ${i?'forecast for ':''}${p[0]}"/>`})});
+  $('gMarket').innerHTML=o+'</svg>';
+});
+
+/* 7. from parts to price */
+onSize($('gWater'),(W,CH)=>{
+  const H=Math.max(310,Math.min(CH,520)),t=30,b=52,ph=H-t-b,slot=W/4,bw=24,Y=v=>t+ph-v/4500*ph;
+  const Lv=[{n:['Bill of','materials'],v:250,f:0,tp:'Bill of materials'},{n:['Cost of','goods'],v:305,f:250,tp:'Total cost of goods, $55 above the bill of materials'},{n:['Factory','price'],v:3000,f:305,tp:'Factory price'},{n:['Retail price','(target)'],v:4500,f:3000,tg:1,tp:'Retail price, a target'}];
+  let o=`<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="Step chart from a 250 dollar bill of materials, to 305 dollars total cost of goods, to a 3,000 dollar factory price, to a 4,500 dollar target retail price.">`;
+  o+=`<path d="M0 ${f1(Y(0))} H${W}" stroke="${GREY}"/>`;
+  Lv.forEach((q,i)=>{
+    const cx=slot*(i+.5),x=cx-bw/2,y1=Y(q.v),y0=Y(q.f),hh=Math.max(3,y0-y1),yt=y0-hh,rr=Math.min(2,hh/2);
+    if(i<3)o+=`<path d="M${f1(x+bw)} ${f1(yt)} H${f1(slot*(i+1.5)-bw/2)}" stroke="${GREY}"/>`;
+    const d=`M${f1(x)} ${f1(y0)} V${f1(yt+rr)} a${rr} ${rr} 0 0 1 ${rr} ${-rr} H${f1(x+bw-rr)} a${rr} ${rr} 0 0 1 ${rr} ${rr} V${f1(y0)}`;
+    o+=q.tg?`<path d="${d}" fill="rgba(255,106,19,.12)" stroke="${OR}" stroke-width="1.5" stroke-dasharray="5 4"/>`:`<path d="${d}Z" fill="${OR}"/>`;
+    o+=`<text class="v" x="${f1(cx)}" y="${f1(yt-9)}" text-anchor="middle" style="font-size:14px">${usd(q.v)}</text>`;
+    o+=`<text x="${f1(cx)}" y="${f1(Y(0)+19)}" text-anchor="middle">${q.n[0]}</text><text x="${f1(cx)}" y="${f1(Y(0)+34)}" text-anchor="middle">${q.n[1]}</text>`;
+    o+=`<rect x="${f1(cx-slot/2+4)}" y="${f1(yt-26)}" width="${f1(slot-8)}" height="${f1(Y(0)-yt+26)}" fill="transparent" data-tip="${usd(q.v)}|${q.tp}"/>`;
+  });
+  $('gWater').innerHTML=o+'</svg>';
+});
+
+/* ---------- order: fleet calculator, request form, team order book ---------- */
+const TEAM_EMAIL='';   /* the team's contact address, shown when a request cannot be saved here */
+const REQ_TYPES=['Pilot trial','Pre-order','Live demo','Licensing','Partnership'];
+const ORG_TYPES=['Fire brigade','USAR team','Government agency','Rescue company','Distributor','Equipment maker','Other'];
+const TIMELINES=['This quarter','Next 6 months','Next year','Just exploring'];
+const STATUSES=['New','Contacted','Demo booked','Pilot running','Closed'];
+const PRICE={hero:[4500,4500],pro:[7800,9900]},SPOT=74500;
+const el=(tag,cls,text)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(text!=null)n.textContent=text;return n};
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+const within=(p,ms)=>Promise.race([p,wait(ms).then(()=>{throw {code:'timeout'}})]);
+/* storage lives outside the page and may be absent: every use branches on null */
+const cap=n=>window.claude&&typeof window.claude.use==='function'?Promise.resolve(window.claude.use(n)).catch(()=>null):Promise.resolve(null);
+const dbP=cap('db'),userP=cap('user');
+
+/* fleet calculator */
+const calc={q:4,p:'hero'};
+function drawCalc(){
+  const [lo,hi]=PRICE[calc.p],tl=lo*calc.q,th=hi*calc.q,name=calc.p==='hero'?'Hero':'Pro',u=calc.q===1?'unit':'units';
+  $('cQty').textContent=calc.q+' '+u;
+  $('cLbl').textContent=`${calc.q} ${name} ${u}`+(calc.p==='hero'?' at the target price':' at the planned price range');
+  $('cTotal').textContent=lo===hi?usd(tl):usd(tl)+' to '+usd(th);
+  $('cIcons').innerHTML=RR_ICON.repeat(calc.q);
+  const max=Math.max(SPOT,th),pc=v=>(v/max*100).toFixed(2)+'%';
+  const f=$('cBarF');f.textContent='';
+  const a=el('i','f'+(th>tl?' cut':''));a.style.width=pc(tl);f.append(a);
+  if(th>tl){const x=el('i','x');x.style.width=pc(th-tl);f.append(x)}
+  f.dataset.tip=(lo===hi?usd(tl):usd(tl)+' to '+usd(th))+`|${calc.q} RubbleRun ${name} ${u}`;
+  const sp=$('cBarS');sp.textContent='';const g=el('i');g.style.width=pc(SPOT);sp.append(g);sp.dataset.tip=usd(SPOT)+'|One Spot base unit';
+  const na=Math.floor(SPOT/hi),nb=Math.floor(SPOT/lo);
+  $('cSpot').textContent=`One Spot base unit costs about ${usd(SPOT)}. The same money covers ${na===nb?na:na+' to '+nb} RubbleRun ${name} units.`;
+}
+$('cQ').addEventListener('input',e=>{calc.q=+e.target.value;drawCalc()});
+seg('cProd',v=>{calc.p=v;drawCalc()});
+drawCalc();
+
+/* request form */
+const F=$('req');
+$('fType').append(...REQ_TYPES.map(t=>{const l=el('label','chip'),i=el('input');i.type='radio';i.name='type';i.value=t;l.append(i,el('span','',t));return l}));
+$('fOrgType').append(...ORG_TYPES.map(t=>{const o=el('option','',t);o.value=t;return o}));
+$('fTime').append(...TIMELINES.map(t=>{const o=el('option','',t);o.value=t;return o}));
+$('cUse').addEventListener('click',()=>{
+  F.elements.product.value=calc.p==='hero'?'Hero':'Pro';$('fQty').value=calc.q;check('qty');
+  if($('done').hidden){$('reqT').scrollIntoView({block:'start'});$('reqT').focus({preventScroll:true})}else restart();
+});
+function read(){
+  const d=new FormData(F),g=k=>String(d.get(k)||'').trim();
+  return {type:g('type'),org:g('org'),orgType:g('orgType'),country:g('country'),name:g('name'),email:g('email'),phone:g('phone'),
+    product:g('product'),qty:g('qty'),modules:d.getAll('modules').map(String),timeline:g('timeline'),message:g('message'),consent:d.get('consent')!=null};
+}
+const RULES={
+  type:d=>d.type?'':'Choose what you are asking for.',
+  org:d=>d.org?'':'Enter the name of your organization.',
+  orgType:d=>d.orgType?'':'Choose the type of organization.',
+  country:d=>d.country?'':'Enter your country and region.',
+  name:d=>d.name?'':'Enter the name of the person we should contact.',
+  email:d=>!d.email?'Enter an email address so we can reply.':/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(d.email)?'':'This email address looks incomplete. Check it, for example name@brigade.org.',
+  qty:d=>{if(d.qty==='')return d.type==='Pre-order'?'Enter how many units you want to pre-order, from 1 to 200.':'';const n=Number(d.qty);return Number.isInteger(n)&&n>=1&&n<=200?'':'Enter a whole number of units from 1 to 200.'},
+  timeline:d=>d.timeline?'':'Choose a timeline. "Just exploring" is fine.',
+  consent:d=>d.consent?'':'Tick this box so we are allowed to contact you.'};
+const touched=new Set();
+function check(k,d=read()){
+  const msg=RULES[k](d),w=F.querySelector(`[data-f="${k}"]`);
+  w.classList.toggle('bad',!!msg);$('e-'+k).textContent=msg;
+  w.querySelectorAll('input,select').forEach(c=>{if(msg)c.setAttribute('aria-invalid','true');else c.removeAttribute('aria-invalid')});
+  return !msg;
+}
+const fieldOf=t=>{const w=t.closest('[data-f]');return w&&RULES[w.dataset.f]?w.dataset.f:null};
+F.addEventListener('focusout',e=>{const k=fieldOf(e.target);if(k&&!(e.relatedTarget&&e.relatedTarget.closest&&e.relatedTarget.closest(`[data-f="${k}"]`))){touched.add(k);check(k)}});
+F.addEventListener('input',e=>{const k=fieldOf(e.target);if(k&&touched.has(k))check(k);if(e.target.name==='type'&&touched.has('qty'))check('qty')});
+F.addEventListener('change',e=>{const k=fieldOf(e.target);if(k&&touched.has(k))check(k)});
+
+const newRef=()=>'RR-'+String(1000+Math.floor(Math.random()*9000));
+/* returns true only when the store confirmed the write */
+async function save(req){
+  let db,user;
+  try{[db,user]=await within(Promise.all([dbP,userP]),4000)}catch(e){return false}
+  if(!db||!user)return false;
+  try{
+    const uid=await within(user.id(),4000);if(!uid)return false;
+    const doc=db.doc('requests/'+uid),body={items:{[req.ref]:req}};
+    const add=async()=>{
+      try{await within(doc.update(body),10000)}
+      catch(e){
+        if(!e||e.code!=='invalid_argument')throw e;
+        /* update refuses a missing document: create it, but never overwrite one that exists */
+        const snap=await within(doc.get(),8000);
+        if(snap.exists)throw e;
+        await within(doc.set(body),10000);
+      }};
+    try{await add()}catch(e){if(e&&e.code==='unavailable'){await wait(500+Math.random()*700);await add()}else throw e}
+    return true;
+  }catch(e){return false}
+}
+const asText=q=>[
+  'RubbleRun request '+q.ref,'',
+  'Request type: '+q.type,'Organization: '+q.org+' ('+q.orgType+')','Country and region: '+q.country,
+  'Contact: '+q.name,'Email: '+q.email,q.phone?'Phone: '+q.phone:null,
+  q.qty?'Product and quantity: '+q.qty+' x RubbleRun '+q.product:null,
+  q.modules.length?'Front modules: '+q.modules.join(', '):null,
+  'Preferred timeline: '+q.timeline,q.message?'Message: '+q.message:null,'',
+  'I agree that the RubbleRun team may contact me about this request.','Sent '+new Date(q.createdAt).toUTCString()
+].filter(x=>x!=null).join('\n');
+let lastText='';
+function finish(q,saved){
+  lastText=asText(q);
+  $('doneT').textContent=saved?'Request received':'Your request is ready, but it has not reached us yet';
+  $('doneRef').textContent=q.ref;
+  $('doneP').textContent=saved?'We reply within 3 working days. Keep this reference number in case you need to follow up.':'This page could not save your request for you. Copy it and email it to the team so it is not lost. We reply within 3 working days of receiving it.';
+  $('doneFallback').hidden=saved;$('doneSum').hidden=!saved;
+  const m=$('doneMail');m.textContent='';
+  if(TEAM_EMAIL){m.append('Send it to ');const a=el('a','',TEAM_EMAIL);a.href='mailto:'+TEAM_EMAIL;a.style.color='#15181b';a.style.fontWeight='700';m.append(a,'.')}
+  else m.append(el('span','pend','Placeholder: the team email address is still to be added'));
+  $('doneText').value=lastText;
+  const s=$('doneSum');s.textContent='';
+  [['Request',q.type],['Organization',q.org+', '+q.orgType],['Country and region',q.country],['Contact',q.name+', '+q.email+(q.phone?', '+q.phone:'')],
+   ['Units',q.qty?q.qty+' x RubbleRun '+q.product:'Not given'],['Front modules',q.modules.join(', ')||'None chosen'],['Timeline',q.timeline],['Message',q.message||'None']]
+   .forEach(([k,v])=>s.append(el('dt','',k),el('dd','',v)));
+  $('doneCopy').className=saved?'btn':'btn p';$('doneAgain').className=saved?'btn p':'btn';
+  $('doneCopied').textContent='';
+  F.hidden=true;$('done').hidden=false;$('doneT').focus();
+}
+function restart(){F.reset();touched.clear();Object.keys(RULES).forEach(k=>{F.querySelector(`[data-f="${k}"]`).classList.remove('bad')});$('done').hidden=true;F.hidden=false;$('reqT').focus()}
+F.addEventListener('submit',async e=>{
+  e.preventDefault();
+  const d=read(),bad=Object.keys(RULES).filter(k=>{touched.add(k);return !check(k,d)});
+  if(bad.length){const w=F.querySelector(`[data-f="${bad[0]}"]`);(w.querySelector('input,select')||w).focus();return}
+  const btn=$('fSend');btn.disabled=true;btn.textContent='Sending';
+  const q={ref:newRef(),type:d.type,org:d.org,orgType:d.orgType,country:d.country,name:d.name,email:d.email,phone:d.phone,
+    product:d.qty?d.product:'',qty:d.qty?Number(d.qty):0,modules:d.modules,timeline:d.timeline,message:d.message,consent:true,createdAt:new Date().toISOString()};
+  const saved=await save(q);
+  btn.disabled=false;btn.textContent='Send request';
+  finish(q,saved);
+});
+$('doneAgain').addEventListener('click',restart);
+$('doneCopy').addEventListener('click',async()=>{
+  const out=$('doneCopied');
+  try{await navigator.clipboard.writeText(lastText);out.textContent='Copied. Paste it into an email to the team.'}
+  catch(e){$('doneFallback').hidden=false;const t=$('doneText');t.focus();t.select();out.textContent='Copying was blocked here. The text is selected above, so you can copy it by hand.'}
+});
+
+/* order book, shown only to people who can edit this page (the team) */
+(async()=>{
+  const [db,user]=await Promise.all([dbP,userP]);
+  if(!db||!user)return;
+  let team=false;try{team=await user.canEdit()}catch(e){}
+  if(!team)return;
+  $('order-book').hidden=false;
+  const a=el('a','','Order book');a.href='#order-book';$('navlinks').querySelector('[href="#order"]').after(a);
+  const reqs=new Map(),stat=new Map(),rows=new Map(),busy=new Set();
+  const note=t=>{$('bNote').textContent=t;$('bNote').hidden=!t};
+  let timer=setTimeout(()=>note('The order book cannot be reached yet. It fills in when the connection returns.'),10000);
+  const live=()=>{clearTimeout(timer);note('')};
+  const dead=()=>{clearTimeout(timer);note('The order book lost its connection. Reload the page to see new requests.')};
+  const fmt=iso=>{const d=new Date(iso);return isNaN(d)?'':d.toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'})};
+  const str=v=>typeof v==='string'?v:typeof v==='number'?String(v):'';
+  function makeRow(k){
+    const li=el('li','row'),id='st-'+k.replace(/[^A-Za-z0-9_-]/g,'_');
+    const m=el('div'),ref=el('b','rref'),date=el('span','rdate');m.append(ref,date);
+    const c=el('div'),org=el('span','rorg'),sub=el('p'),ask=el('p','rask'),who=el('p'),msg=el('p','rmsg');c.append(org,sub,ask,who,msg);
+    const sdiv=el('div'),lab=el('label','vh','Status');lab.htmlFor=id;
+    const sel=el('select');sel.id=id;STATUSES.forEach(x=>{const o=el('option','',x);o.value=x;sel.append(o)});
+    const err=el('span','rerr');err.setAttribute('role','status');sdiv.append(lab,sel,err);
+    li.append(m,c,sdiv);
+    sel.addEventListener('change',async()=>{
+      const v=sel.value,prev=stat.get(k)||'New';
+      busy.add(k);sel.disabled=true;err.textContent='';
+      try{await within(db.doc('orderstatus/'+k).set({status:v,updatedAt:new Date().toISOString()}),10000);stat.set(k,v)}
+      catch(e){sel.value=prev;err.textContent='The status was not saved. Check your connection and choose it again.'}
+      busy.delete(k);sel.disabled=false;sel.dataset.s=sel.value;summary();
+    });
+    return {li,ref,date,org,sub,ask,who,msg,sel};
+  }
+  function summary(){
+    const all=[...reqs.keys()].map(k=>({k,q:reqs.get(k),s:stat.get(k)||'New'})),open=all.filter(x=>x.s!=='Closed'),n=all.length;
+    const stages=STATUSES.slice(0,4),reach=stages.map((_,i)=>open.filter(x=>STATUSES.indexOf(x.s)>=i).length);
+    $('bFunT').textContent=n?`${n} ${n===1?'request':'requests'}, ${reach[3]} at pilot stage`:'No requests yet';
+    hbars($('bFun'),stages.map((sname,i)=>({n:sname,v:reach[i],us:1,label:String(reach[i]),tip:reach[i]+'|reached '+sname})),Math.max(1,reach[0]));
+    const closed=n-open.length;$('bClosed').textContent=closed?`${closed} closed ${closed===1?'request is':'requests are'} not counted in these steps.`:'Each bar counts open requests that reached that step.';
+    const by=new Map();all.forEach(x=>{const t=ORG_TYPES.includes(x.q.orgType)?x.q.orgType:'Other';by.set(t,(by.get(t)||0)+1)});
+    const br=[...by].sort((p,q)=>q[1]-p[1]);
+    $('bOrgT').textContent=br.length?`${br[0][0]} leads with ${br[0][1]} of ${n}`:'Who is asking';
+    hbars($('bOrg'),br.map(([t,c])=>({n:t,v:c,label:String(c),tip:c+'|'+t})),br.length?br[0][1]:1);
+    const pilots=all.filter(x=>x.s==='Pilot running').length;
+    $('bTrialN').textContent=Math.min(pilots,3)+' of 3'+(pilots>3?' ('+pilots+' running)':'');
+    [...$('bTrial').children].forEach((c,i)=>c.classList.toggle('on',i<pilots));
+  }
+  function render(){
+    const keys=[...reqs.keys()].sort((p,q)=>str(reqs.get(q).createdAt).localeCompare(str(reqs.get(p).createdAt)));
+    $('bEmpty').hidden=keys.length>0;
+    [...rows.keys()].forEach(k=>{if(!reqs.has(k)){rows.get(k).li.remove();rows.delete(k)}});
+    const list=$('bRows');
+    keys.forEach((k,i)=>{
+      const q=reqs.get(k);let r=rows.get(k);if(!r){r=makeRow(k);rows.set(k,r)}
+      /* stored requests are other people's input: text only, never markup */
+      r.ref.textContent=str(q.ref)||'No reference';r.date.textContent=fmt(q.createdAt);
+      r.org.textContent=str(q.org)||'Unnamed organization';
+      r.sub.textContent=[str(q.orgType),str(q.country)].filter(Boolean).join(' · ');
+      const mods=Array.isArray(q.modules)?q.modules.map(str).filter(Boolean).join(', '):'';
+      r.ask.textContent=[str(q.type),q.qty?str(q.qty)+' x '+str(q.product):'',mods,str(q.timeline)].filter(Boolean).join(' · ');
+      r.who.textContent=[str(q.name),str(q.email),str(q.phone)].filter(Boolean).join(' · ');
+      r.msg.textContent=str(q.message);r.msg.hidden=!str(q.message);
+      if(!busy.has(k)&&document.activeElement!==r.sel){r.sel.value=stat.get(k)||'New';r.sel.dataset.s=r.sel.value}
+      /* move a row only when its place changed, so a focused control is never torn out */
+      if(list.children[i]!==r.li)list.insertBefore(r.li,list.children[i]||null);
+    });
+    summary();
+  }
+  render();
+  db.collection('requests').onSnapshot(s=>{
+    reqs.clear();
+    s.docs.forEach(d=>{const it=(d.data()||{}).items;if(it&&typeof it==='object')Object.keys(it).forEach(r=>{if(it[r]&&typeof it[r]==='object')reqs.set(d.id+'.'+r,it[r])})});
+    if(!s.metadata||!s.metadata.fromCache)live();
+    render();
+  },dead);
+  db.collection('orderstatus').onSnapshot(s=>{
+    stat.clear();s.docs.forEach(d=>{const v=(d.data()||{}).status;if(STATUSES.includes(v))stat.set(d.id,v)});
+    render();
+  },dead);
+})();
+}
+</script>
 </body>
 </html>
