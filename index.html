@@ -360,14 +360,21 @@ table{font-size:13.5px}.stack thead{display:none}.stack tr{display:grid;padding-
 
 <style>
 /* added: build photos, funding and team cards */
-.shots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:clamp(30px,3.6vw,52px)}
-.shots figure{margin:0;border:1px solid var(--line);border-radius:3px;overflow:hidden;background:var(--bg)}
-.shots img{display:block;width:100%;height:210px;object-fit:cover}
-.shots figcaption{font-size:12.5px;color:var(--ink2,#6b7280);padding:9px 11px;border-top:1px solid var(--line)}
-.shots .wide{grid-column:span 2}
-.shots .wide img{height:210px}
-@media (max-width:900px){.shots{grid-template-columns:repeat(2,minmax(0,1fr))}.shots .wide{grid-column:span 2}}
-@media (max-width:560px){.shots{grid-template-columns:1fr}.shots .wide{grid-column:span 1}.shots img,.shots .wide img{height:auto}}
+.shots{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:16px;margin-top:clamp(30px,3.6vw,52px)}
+.shots figure{margin:0;border:1px solid var(--line);background:#0f1113;position:relative;overflow:hidden}
+.shots img{display:block;width:100%;height:100%;object-fit:contain;background:#0f1113}
+.shots figcaption{position:absolute;left:0;right:0;bottom:0;font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:#e8e2d8;background:linear-gradient(to top,rgba(10,11,12,.92),rgba(10,11,12,0));padding:26px 12px 10px;pointer-events:none}
+.shots .a{grid-column:span 7;aspect-ratio:4/3}
+.shots .b{grid-column:span 5;aspect-ratio:4/3}
+.shots .c,.shots .d,.shots .e{grid-column:span 4;aspect-ratio:4/3}
+@media (max-width:1000px){
+  .shots .a,.shots .b{grid-column:span 12}
+  .shots .c,.shots .d{grid-column:span 6}
+  .shots .e{grid-column:span 12}
+}
+@media (max-width:560px){
+  .shots .c,.shots .d,.shots .e{grid-column:span 12}
+}
 .fund{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px;margin-top:clamp(30px,3.6vw,52px)}
 .fund .card h3{color:var(--or)}
 .fund .card .amt{font:800 clamp(26px,2.6vw,34px)/1 var(--d);letter-spacing:-.03em;margin:0 0 8px}
@@ -404,7 +411,7 @@ table{font-size:13.5px}.stack thead{display:none}.stack tr{display:grid;padding-
 <div class="in">
 <a class="brand" href="#top"><svg aria-hidden="true"><use href="#mark"/></svg><span>RubbleRun</span></a>
 <div class="links" id="navlinks">
-<a href="#story">Story</a><a href="#robot">The robot</a><a href="#mission">Mission</a><a href="#compare">Compare</a><a href="#impact">Impact</a><a href="#build">Build</a><a href="#plan">Plan</a><a href="#order">Order</a><a href="#brand">Brand</a><a href="#team">Team</a>
+<a href="#story">Story</a><a href="#robot">The robot</a><a href="#build">Build</a><a href="#mission">Mission</a><a href="#impact">Impact</a><a href="#plan">Plan</a><a href="#compare">Compare</a><a href="#order">Order</a><a href="#team">Team</a>
 </div>
 </div>
 </nav>
@@ -532,11 +539,11 @@ table{font-size:13.5px}.stack thead{display:none}.stack tr{display:grid;padding-
     <h2>The build, unretouched.</h2>
     <p class="lede">Printed frame, machined chassis plate, eight bus servos on the legs and four independent wheel motors. These are photographs of the working prototype, not renders.</p>
     <div class="shots">
-      <figure class="wide"><img src="img/three-quarter.jpg" alt="Three-quarter view of the prototype" loading="lazy"><figcaption>Prototype, three-quarter view. Printed cage around the electronics bay.</figcaption></figure>
-      <figure><img src="img/side.jpg" alt="Side view of the prototype" loading="lazy"><figcaption>Side view: one five-link leg per wheel.</figcaption></figure>
-      <figure><img src="img/leg-detail.jpg" alt="Close-up of one leg and wheel" loading="lazy"><figcaption>One leg: two cranks, two couplers, wheel on the axle.</figcaption></figure>
-      <figure><img src="img/side-low.jpg" alt="Low side view with legs extended" loading="lazy"><figcaption>Legs extended, chassis raised.</figcaption></figure>
-      <figure><img src="img/above.jpg" alt="High three-quarter view" loading="lazy"><figcaption>From above: the frame takes the impact, not the electronics.</figcaption></figure>
+      <figure class="a"><img src="img/three-quarter.jpg" alt="Three-quarter view of the whole prototype" loading="lazy"><figcaption>Three-quarter view</figcaption></figure>
+      <figure class="b"><img src="img/above.jpg" alt="High three-quarter view of the whole prototype" loading="lazy"><figcaption>From above</figcaption></figure>
+      <figure class="c"><img src="img/side.jpg" alt="Side view of the whole prototype" loading="lazy"><figcaption>Side, at rest</figcaption></figure>
+      <figure class="d"><img src="img/side-low.jpg" alt="Low side view with the legs extended" loading="lazy"><figcaption>Legs extended</figcaption></figure>
+      <figure class="e"><img src="img/above-left.jpg" alt="Three-quarter view from the left" loading="lazy"><figcaption>Electronics bay</figcaption></figure>
     </div>
   </div>
 </section>
@@ -553,57 +560,7 @@ table{font-size:13.5px}.stack thead{display:none}.stack tr{display:grid;padding-
 </div>
 </section>
 
-<section class="band model" id="compare">
-<div class="in">
-<h2>Small enough to get in. Cheap enough to risk.</h2>
-<p class="lede">We profiled 15 rescue tools. Big legged robots climb well but weigh 34 to 60 kg and cannot fit a void. Throwable robots fit, but carry nothing and have no AI. RubbleRun is the only one that combines all three jobs.</p>
-<div class="figs" style="margin-top:28px">
-<figure class="fig">
-<h3>Only RubbleRun does all three jobs</h3>
-<p class="sub"><span class="key"><svg aria-hidden="true"><use href="#gy"/></svg>Yes</span><span class="key"><svg aria-hidden="true"><use href="#gp"/></svg>Partly</span><span class="key"><svg aria-hidden="true"><use href="#gn"/></svg>No</span></p>
-<table class="jobs">
-<thead><tr><th scope="col">Tool</th><th scope="col">Gets in</th><th scope="col">Finds</th><th scope="col">Delivers</th></tr></thead>
-<tbody id="gJobs"></tbody>
-</table>
-<p class="src">Source: our competitor research (November 2026). RubbleRun's row shows design targets until field tested. The table below gives the detail behind each mark.</p>
-</figure>
-<figure class="fig">
-<h3>RubbleRun is designed to carry the most for its own weight</h3>
-<p class="sub">Payload divided by the tool's own weight.</p>
-<div class="hb" id="gPay"></div>
-<p class="src">Source: manufacturer spec sheets in our competitor research (November 2026). The dashed bar is a design target, not yet tested.</p>
-</figure>
-</div>
-<div class="figs eq" style="margin-top:14px">
-<figure class="fig">
-<h3>RubbleRun is the only tool under 10 kg and under $5,000</h3>
-<p class="sub">Price against weight. Both axes use a log scale.</p>
-<div class="plot" id="gScatter"></div>
-<p class="src">Source: manufacturer and reseller list prices in our competitor research (November 2026). Estimated and unverified prices are left out. The hollow marker is a target price.</p>
-</figure>
-<figure class="fig">
-<h3>RubbleRun weighs about a tenth as much as Spot</h3>
-<p class="sub">Weight of each tool. A search dog weighs 25 to 40 kg and is not drawn.</p>
-<div class="hb" id="wbars"></div>
-<p class="src">Source: manufacturer spec sheets in our competitor research (November 2026). RubbleRun's 3.6 kg is measured.</p>
-</figure>
-</div>
-<h3 class="sec">The full comparison</h3>
-<div class="tablewrap scroll">
-<table class="stack">
-<thead><tr><th>Tool</th><th>Gets in a tight void</th><th>Finds the survivor</th><th>Delivers supplies</th><th class="n">Weight</th><th class="n">Climbs</th><th class="n">Price (USD)</th></tr></thead>
-<tbody id="cmp"></tbody>
-</table>
-</div>
-<p class="small" style="margin-top:10px">RubbleRun figures are design targets until field tested. "Partly" for finding means a camera an operator must watch, with no built-in victim detection. Sources: manufacturer spec sheets and resellers, compiled in our competitor research (November 2026).</p>
-<h3 class="sec">One Spot, or a fleet of scouts</h3>
-<div class="vs">
-<div class="card"><span class="small">1 Spot</span><b>$74,500</b><div class="units"><svg class="spot" viewBox="0 0 90 60" aria-hidden="true"><rect x="10" y="14" width="70" height="20" rx="6" fill="currentColor"/><path d="M18 34L14 56M30 34L34 56M60 34L56 56M72 34L76 56" stroke="currentColor" stroke-width="5" stroke-linecap="round"/><rect x="74" y="8" width="14" height="12" rx="3" fill="currentColor"/></svg></div></div>
-<div class="card" style="border-top-color:var(--or)"><span class="small">4 RubbleRun</span><b class="or">$18,000</b><div class="units" id="fleet"></div></div>
-</div>
-<p class="small" style="margin-top:10px">At a $4,500 target price, one RubbleRun costs about one sixteenth of a Spot base unit. <a href="#order">Size your own fleet</a>.</p>
-</div>
-</section>
+
 
 <section class="band" id="impact">
 <div class="in">
@@ -687,6 +644,57 @@ table{font-size:13.5px}.stack thead{display:none}.stack tr{display:grid;padding-
     </div>
     <span class="note">Basis: company-recognised revenue at 30 percent of retail. Net profit stays negative to year five in the conservative case; the levers are the settlement ratio, consumable repeat and licensing.</span>
   </div>
+</section>
+<section class="band model" id="compare">
+<div class="in">
+<h2>Small enough to get in. Cheap enough to risk.</h2>
+<p class="lede">We profiled 15 rescue tools. Big legged robots climb well but weigh 34 to 60 kg and cannot fit a void. Throwable robots fit, but carry nothing and have no AI. RubbleRun is the only one that combines all three jobs.</p>
+<div class="figs" style="margin-top:28px">
+<figure class="fig">
+<h3>Only RubbleRun does all three jobs</h3>
+<p class="sub"><span class="key"><svg aria-hidden="true"><use href="#gy"/></svg>Yes</span><span class="key"><svg aria-hidden="true"><use href="#gp"/></svg>Partly</span><span class="key"><svg aria-hidden="true"><use href="#gn"/></svg>No</span></p>
+<table class="jobs">
+<thead><tr><th scope="col">Tool</th><th scope="col">Gets in</th><th scope="col">Finds</th><th scope="col">Delivers</th></tr></thead>
+<tbody id="gJobs"></tbody>
+</table>
+<p class="src">Source: our competitor research (November 2026). RubbleRun's row shows design targets until field tested. The table below gives the detail behind each mark.</p>
+</figure>
+<figure class="fig">
+<h3>RubbleRun is designed to carry the most for its own weight</h3>
+<p class="sub">Payload divided by the tool's own weight.</p>
+<div class="hb" id="gPay"></div>
+<p class="src">Source: manufacturer spec sheets in our competitor research (November 2026). The dashed bar is a design target, not yet tested.</p>
+</figure>
+</div>
+<div class="figs eq" style="margin-top:14px">
+<figure class="fig">
+<h3>RubbleRun is the only tool under 10 kg and under $5,000</h3>
+<p class="sub">Price against weight. Both axes use a log scale.</p>
+<div class="plot" id="gScatter"></div>
+<p class="src">Source: manufacturer and reseller list prices in our competitor research (November 2026). Estimated and unverified prices are left out. The hollow marker is a target price.</p>
+</figure>
+<figure class="fig">
+<h3>RubbleRun weighs about a tenth as much as Spot</h3>
+<p class="sub">Weight of each tool. A search dog weighs 25 to 40 kg and is not drawn.</p>
+<div class="hb" id="wbars"></div>
+<p class="src">Source: manufacturer spec sheets in our competitor research (November 2026). RubbleRun's 3.6 kg is measured.</p>
+</figure>
+</div>
+<h3 class="sec">The full comparison</h3>
+<div class="tablewrap scroll">
+<table class="stack">
+<thead><tr><th>Tool</th><th>Gets in a tight void</th><th>Finds the survivor</th><th>Delivers supplies</th><th class="n">Weight</th><th class="n">Climbs</th><th class="n">Price (USD)</th></tr></thead>
+<tbody id="cmp"></tbody>
+</table>
+</div>
+<p class="small" style="margin-top:10px">RubbleRun figures are design targets until field tested. "Partly" for finding means a camera an operator must watch, with no built-in victim detection. Sources: manufacturer spec sheets and resellers, compiled in our competitor research (November 2026).</p>
+<h3 class="sec">One Spot, or a fleet of scouts</h3>
+<div class="vs">
+<div class="card"><span class="small">1 Spot</span><b>$74,500</b><div class="units"><svg class="spot" viewBox="0 0 90 60" aria-hidden="true"><rect x="10" y="14" width="70" height="20" rx="6" fill="currentColor"/><path d="M18 34L14 56M30 34L34 56M60 34L56 56M72 34L76 56" stroke="currentColor" stroke-width="5" stroke-linecap="round"/><rect x="74" y="8" width="14" height="12" rx="3" fill="currentColor"/></svg></div></div>
+<div class="card" style="border-top-color:var(--or)"><span class="small">4 RubbleRun</span><b class="or">$18,000</b><div class="units" id="fleet"></div></div>
+</div>
+<p class="small" style="margin-top:10px">At a $4,500 target price, one RubbleRun costs about one sixteenth of a Spot base unit. <a href="#order">Size your own fleet</a>.</p>
+</div>
 </section>
 <section class="band" id="order">
 <div class="in">
@@ -790,33 +798,7 @@ table{font-size:13.5px}.stack thead{display:none}.stack tr{display:grid;padding-
 </div>
 </section>
 
-<section class="band paper" id="brand">
-<div class="in">
-<h2>Our brand</h2>
-<p class="lede">Two worlds tell our story: the dark, dusty rubble where survivors wait, and the bright workshop where we build. One warm orange connects them. It is the robot's headlight, the first light a survivor sees.</p>
-<div class="logos">
-<div class="logo-tile d"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#mark"/></svg><div><div class="wm">RubbleRun</div><div class="tg">The robot takes the risk.</div></div></div>
-<div class="logo-tile l"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#mark"/></svg><div><div class="wm">RubbleRun</div><div class="tg">Logo on orange</div></div></div>
-</div>
-<p class="small" style="margin-top:12px">The mark: two concrete slabs with a narrow gap between them, and a headlight shining through it.</p>
-<h3 class="sec">Colour</h3>
-<div class="sw">
-<div><i style="background:#ff6a13"></i><p><b>Headlight orange</b>#FF6A13</p></div>
-<div><i style="background:#0f1113"></i><p><b>Void black</b>#0F1113</p></div>
-<div><i style="background:#3a4046"></i><p><b>Slab grey</b>#3A4046</p></div>
-<div><i style="background:#8a9198"></i><p><b>Concrete</b>#8A9198</p></div>
-<div><i style="background:#f3f2ee"></i><p><b>Workshop white</b>#F3F2EE</p></div>
-</div>
-<div class="spec">
-<div class="card"><div class="aa">Aa</div><h3 style="margin-top:14px">Archivo ExtraBold</h3><p>Headlines and numbers, set tight and in capitals. Archivo Regular carries the reading text.</p></div>
-<div class="card"><div class="aa mono">Aa</div><h3 style="margin-top:14px">DM Mono</h3><p>Labels, measurements and sources. Small, even and exact.</p></div>
-</div>
-<div class="voice">
-<div class="card"><h3>Our voice</h3><ul><li>Serious and hopeful</li><li>Short, plain sentences</li><li>Every claim shown, not just said</li><li>Untested specs say "designed to"</li></ul></div>
-<div class="card"><h3>We avoid</h3><ul><li>Hype, jokes and exclamation marks</li><li>Real disaster images of victims</li><li>Mocking other tools</li><li>Promising what we have not tested</li></ul></div>
-</div>
-</div>
-</section>
+
 
 <section class="band" id="team">
   <div class="in">
