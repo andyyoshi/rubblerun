@@ -1239,19 +1239,21 @@ body>#robot.band{padding-block:clamp(38px,6svh,85px) clamp(74px,8vw,140px)}
 .shots figure{margin:0;border:1px solid var(--line);background:#0f1113;position:relative;overflow:hidden}
 .shots img{display:block;width:100%;height:100%;object-fit:contain;background:#0f1113}
 .shots figcaption{position:absolute;left:0;right:0;bottom:0;font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:#e8e2d8;background:linear-gradient(to top,rgba(10,11,12,.92),rgba(10,11,12,0));padding:26px 12px 10px;pointer-events:none}
-.shots .a{grid-column:span 7;aspect-ratio:4/3}
-.shots .b{grid-column:span 5;aspect-ratio:4/3}
+.shots .a{grid-column:span 4;aspect-ratio:2/3}
+.shots .b{grid-column:span 8;aspect-ratio:4/3}
 .shots .c,.shots .d,.shots .e{grid-column:span 4;aspect-ratio:4/3}
 .shots .f{grid-column:span 4;aspect-ratio:2/3}
 .shots .g{grid-column:span 8;aspect-ratio:4/3}
+.shots .h,.shots .i{grid-column:span 6;aspect-ratio:4/3}
+.shots .j,.shots .k,.shots .l{grid-column:span 4;aspect-ratio:4/3}
 @media (max-width:1000px){
   .shots .a,.shots .b{grid-column:span 12}
   .shots .c,.shots .d{grid-column:span 6}
-  .shots .e,.shots .f{grid-column:span 6}
-  .shots .g{grid-column:span 12}
+  .shots .e,.shots .f,.shots .j,.shots .k,.shots .l{grid-column:span 6}
+  .shots .g,.shots .h,.shots .i{grid-column:span 12}
 }
 @media (max-width:560px){
-  .shots .c,.shots .d,.shots .e,.shots .f,.shots .g{grid-column:span 12}
+  .shots .c,.shots .d,.shots .e,.shots .f,.shots .g,.shots .h,.shots .i,.shots .j,.shots .k,.shots .l{grid-column:span 12}
 }
 .fund{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px;margin-top:clamp(30px,3.6vw,52px)}
 .fund .card h3{color:var(--or)}
@@ -1526,13 +1528,18 @@ body>#robot.band{padding-block:clamp(38px,6svh,85px) clamp(74px,8vw,140px)}
     <h2>The prototype.</h2>
     <p class="lede">Printed frame, machined chassis plate, eight bus servos on the legs and four independent wheel motors. Photographed on the workbench.</p>
     <div class="shots">
-      <figure class="a"><img src="img/three-quarter.jpg" alt="Three-quarter view of the whole prototype" loading="lazy"><figcaption>Three-quarter view</figcaption></figure>
+      <figure class="a"><img src="img/front.jpg" alt="Front view of the whole prototype" loading="lazy"><figcaption>Front view</figcaption></figure>
       <figure class="b"><img src="img/above.jpg" alt="High three-quarter view of the whole prototype" loading="lazy"><figcaption>From above</figcaption></figure>
-      <figure class="c"><img src="img/side.jpg" alt="Side view of the whole prototype" loading="lazy"><figcaption>Side, at rest</figcaption></figure>
-      <figure class="d"><img src="img/side-low.jpg" alt="Low side view with the legs extended" loading="lazy"><figcaption>Legs extended</figcaption></figure>
-      <figure class="e"><img src="img/above-left.jpg" alt="Three-quarter view from the left" loading="lazy"><figcaption>Electronics bay</figcaption></figure>
-      <figure class="f"><img src="img/leg-detail.jpg" alt="Close-up of one five-link leg and its wheel" loading="lazy"><figcaption>Close-up: one leg, two cranks, one wheel</figcaption></figure>
-      <figure class="g"><img src="img/hero-3q.jpg" alt="Front three-quarter view of the whole prototype" loading="lazy"><figcaption>Front three-quarter</figcaption></figure>
+      <figure class="c"><img src="img/three-quarter.jpg" alt="Three-quarter view of the whole prototype" loading="lazy"><figcaption>Three-quarter view</figcaption></figure>
+      <figure class="d"><img src="img/side.jpg" alt="Side view of the prototype" loading="lazy"><figcaption>Side, at rest</figcaption></figure>
+      <figure class="e"><img src="img/side-low.jpg" alt="Low side view with the legs extended" loading="lazy"><figcaption>Legs extended</figcaption></figure>
+      <figure class="f"><img src="img/leg-closeup.jpg" alt="Close-up of one five-link leg and its wheel" loading="lazy"><figcaption>Close-up: leg and wheel</figcaption></figure>
+      <figure class="g"><img src="img/hero-3q.jpg" alt="Front three-quarter view of the prototype" loading="lazy"><figcaption>Front three-quarter</figcaption></figure>
+      <figure class="h"><img src="img/rear.jpg" alt="Rear three-quarter view of the prototype" loading="lazy"><figcaption>Rear three-quarter</figcaption></figure>
+      <figure class="i"><img src="img/high.jpg" alt="High angle view looking down into the frame" loading="lazy"><figcaption>Looking down</figcaption></figure>
+      <figure class="j"><img src="img/quarter.jpg" alt="Three-quarter view from the left" loading="lazy"><figcaption>Left three-quarter</figcaption></figure>
+      <figure class="k"><img src="img/side-left.jpg" alt="Side view from the left, both legs visible" loading="lazy"><figcaption>Side, legs loaded</figcaption></figure>
+      <figure class="l"><img src="img/above-left.jpg" alt="Three-quarter view showing the electronics bay" loading="lazy"><figcaption>Electronics bay</figcaption></figure>
     </div>
   </div>
 </section>
