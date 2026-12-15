@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RubbleRun — an autonomous wheel-leg rescue scout</title>
+<meta name="description" content="An editorial alternative to the main site: RubbleRun, an autonomous 3.6 kg wheel-leg rescue scout for building collapses.">
+<style>
+  :root{
+    --paper:#F6F3EC; --ink:#14150F; --soft:#5C5A4E; --faint:#8B8878;
+    --rule:#D9D4C5; --accent:#B93A22; --wash:#ECE7DA;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0; background:var(--paper); color:var(--ink);
+    font:17px/1.62 -apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:1180px; margin:0 auto; padding:0 32px}
+  h1,h2,h3{font-family:Georgia,"Times New Roman",serif; font-weight:400; letter-spacing:-.02em; margin:0}
+
+  /* ---------- masthead ---------- */
+  header{border-bottom:1px solid var(--ink); padding:26px 0 22px}
+  .mast{display:flex; justify-content:space-between; align-items:baseline; gap:24px; flex-wrap:wrap}
+  .mast b{font-family:Georgia,serif; font-size:20px; letter-spacing:.01em}
+  .mast span{font-size:12px; letter-spacing:.18em; text-transform:uppercase; color:var(--soft)}
+  .mast nav a{font-size:13px; color:var(--soft); text-decoration:none; margin-left:18px; letter-spacing:.06em}
+  .mast nav a:hover{color:var(--ink)}
+
+  /* ---------- hero ---------- */
+  .hero{padding:82px 0 66px; border-bottom:1px solid var(--rule)}
+  .hero .kick{font-size:12px; letter-spacing:.2em; text-transform:uppercase; color:var(--accent); margin-bottom:26px}
+  .hero h1{font-size:clamp(46px,7.4vw,108px); line-height:.98}
+  .hero h1 em{font-style:italic; color:var(--accent)}
+  .hero .lede{max-width:40em; margin:34px 0 0; font-size:20px; color:var(--soft)}
+  .hero .meta{margin-top:40px; display:flex; gap:44px; flex-wrap:wrap; font-size:13px; letter-spacing:.12em; text-transform:uppercase; color:var(--faint)}
+
+  /* ---------- figures strip ---------- */
+  .strip{display:grid; grid-template-columns:repeat(4,1fr); border-bottom:1px solid var(--rule)}
+  .strip div{padding:28px 0}
+  .strip div + div{border-left:1px solid var(--rule); padding-left:28px}
+  .strip b{display:block; font-family:Georgia,serif; font-size:40px; line-height:1; letter-spacing:-.03em}
+  .strip span{display:block; margin-top:10px; font-size:12px; letter-spacing:.14em; text-transform:uppercase; color:var(--faint)}
+
+  /* ---------- sections ---------- */
+  section{padding:88px 0; border-bottom:1px solid var(--rule)}
+  .num{font-size:12px; letter-spacing:.2em; text-transform:uppercase; color:var(--accent); margin-bottom:18px}
+  section h2{font-size:clamp(30px,3.6vw,46px); line-height:1.08; max-width:22em}
+  section p.body{max-width:64ch; color:var(--soft); margin:22px 0 0}
+  .two{display:grid; grid-template-columns:1fr 1fr; gap:56px; align-items:start}
+  .two p.body{margin-top:0}
+
+  /* ---------- spec table ---------- */
+  table{width:100%; border-collapse:collapse; margin-top:34px; font-size:16px}
+  th,td{text-align:left; padding:14px 0; border-bottom:1px solid var(--rule)}
+  th{font-weight:600; font-size:12px; letter-spacing:.14em; text-transform:uppercase; color:var(--faint)}
+  td:nth-child(2){font-variant-numeric:tabular-nums; text-align:right}
+
+  /* ---------- photos ---------- */
+  .plates{display:grid; grid-template-columns:repeat(3,1fr); gap:22px; margin-top:42px}
+  figure{margin:0}
+  figure img{display:block; width:100%; height:auto; border:1px solid var(--rule); background:#fff}
+  figcaption{margin-top:12px; font-size:13px; color:var(--faint); letter-spacing:.04em}
+  .wide{grid-column:span 3}
+  .wide img{max-height:520px; object-fit:cover; object-position:center}
+
+  /* ---------- evidence list ---------- */
+  .rows{margin-top:40px}
+  .row{display:grid; grid-template-columns:150px 1fr; gap:26px; padding:24px 0; border-top:1px solid var(--rule)}
+  .row b{font-family:Georgia,serif; font-size:34px; line-height:1; letter-spacing:-.03em; color:var(--accent)}
+  .row p{margin:0; color:var(--soft)}
+
+  /* ---------- team ---------- */
+  .team{display:grid; grid-template-columns:repeat(5,1fr); gap:26px; margin-top:40px}
+  .team div{border-top:1px solid var(--ink); padding-top:16px}
+  .team b{display:block; font-family:Georgia,serif; font-size:19px}
+  .team span{display:block; font-size:12px; letter-spacing:.14em; text-transform:uppercase; color:var(--accent); margin:6px 0 8px}
+  .team p{margin:0; font-size:14px; color:var(--soft)}
+
+  /* ---------- footer ---------- */
+  footer{padding:60px 0 80px; font-size:13px; color:var(--faint); letter-spacing:.05em}
+  footer a{color:var(--soft)}
+
+  @media (max-width:900px){
+    .strip{grid-template-columns:1fr 1fr}
+    .strip div:nth-child(3){border-left:0; padding-left:0}
+    .strip div{border-top:1px solid var(--rule); padding:22px 0}
+    .strip div:first-child,.strip div:nth-child(2){border-top:0}
+    .two{grid-template-columns:1fr; gap:30px}
+    .plates{grid-template-columns:1fr 1fr}
+    .wide{grid-column:span 2}
+    .team{grid-template-columns:1fr 1fr}
+  }
+  @media (max-width:560px){
+    body{font-size:16px}
+    .wrap{padding:0 20px}
+    .plates{grid-template-columns:1fr}
+    .wide{grid-column:span 1}
+    .row{grid-template-columns:1fr; gap:6px}
+    .team{grid-template-columns:1fr}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap mast">
+    <b>RubbleRun</b>
+    <span>Conrad Challenge · 2026–27 · China</span>
+    <nav>
+      <a href="#robot">Robot</a>
+      <a href="#evidence">Evidence</a>
+      <a href="#team">Team</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="wrap">
+    <p class="kick">Design study · alternative layout</p>
+    <h1>An autonomous<br>wheel-leg<br><em>rescue scout.</em></h1>
+    <p class="lede">
+      RubbleRun is a 3.6 kg robot that slips into the voids a collapse leaves
+      behind, crosses the rubble on four five-link legs, finds survivors with
+      on-board detection, and delivers three kilograms of supplies to them.
+    </p>
+    <div class="meta">
+      <span>Mass 3.6 kg</span>
+      <span>Width 310 mm</span>
+      <span>Payload 3 kg</span>
+      <span>Target unit price $4,500</span>
+    </div>
+  </div>
+</div>
+
+<div class="wrap strip">
+  <div><b>3.6 kg</b><span>All-up mass</span></div>
+  <div><b>310 mm</b><span>Width across the legs</span></div>
+  <div><b>3 kg</b><span>Payload delivered</span></div>
+  <div><b>85.3%</b><span>Detection at 1–5 m</span></div>
+</div>
+
+<section id="robot">
+  <div class="wrap two">
+    <div>
+      <p class="num">01 — The robot</p>
+      <h2>Four wheels, each on a leg that can lift it.</h2>
+      <p class="body">
+        Every wheel hangs from a closed five-bar linkage. Two 50 mm cranks are
+        driven by servos 60 mm apart, and two 105 mm couplers meet at the axle.
+        Because the loop must close, the axle can sit only between 55 mm and
+        155 mm from a servo axis, which is the suspension's whole travel.
+      </p>
+      <p class="body">
+        Symmetric drive keeps the wheel on the frame centre line so it does not
+        scrub against a wall. Offsetting the cranks swings the axle fore and aft
+        to place a wheel around an obstacle. An IMU loop turns tilt into a target
+        height for each wheel, and four cascade PID controllers run heading,
+        roll, leg length and leg angle every 35 ms.
+      </p>
+    </div>
+    <div>
+      <table>
+        <tr><th>Quantity</th><th>Value</th></tr>
+        <tr><td>Chassis</td><td>475 × 250 mm</td></tr>
+        <tr><td>Width, legs included</td><td>310 mm</td></tr>
+        <tr><td>Mass, no payload</td><td>3.6 kg</td></tr>
+        <tr><td>Payload</td><td>3 kg</td></tr>
+        <tr><td>Ride height</td><td>100–180 mm</td></tr>
+        <tr><td>Axle reach, either axis</td><td>55–155 mm</td></tr>
+        <tr><td>Leg servos</td><td>8 × 35 kg·cm</td></tr>
+        <tr><td>Wheel motors</td><td>4, CAN bus</td></tr>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section id="build">
+  <div class="wrap">
+    <p class="num">02 — The build</p>
+    <h2>Printed, wired, and driven.</h2>
+    <p class="body">
+      A printed frame around a machined chassis plate, with eight bus servos on
+      the legs and four independent wheel motors on a separate bus. Photographs
+      of the working prototype.
+    </p>
+    <div class="plates">
+      <figure class="wide"><img src="img/three-quarter.jpg" alt="Three-quarter view of the prototype"><figcaption>Prototype, three-quarter view</figcaption></figure>
+      <figure><img src="img/above.jpg" alt="From above"><figcaption>From above</figcaption></figure>
+      <figure><img src="img/side.jpg" alt="Side view"><figcaption>Side, at rest</figcaption></figure>
+      <figure><img src="img/side-low.jpg" alt="Legs extended"><figcaption>Legs extended</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section id="evidence">
+  <div class="wrap">
+    <p class="num">03 — Evidence</p>
+    <h2>What the trials measured.</h2>
+    <div class="rows">
+      <div class="row"><b>0.64°</b><p>Largest mean pitch error across slopes from 5° to 20°, so the body held its reference attitude while the legs took the terrain.</p></div>
+      <div class="row"><b>101.1°</b><p>Pitch excursion absorbed on the wooden obstacle course, 63 % above the steepest slope.</p></div>
+      <div class="row"><b>85.3 %</b><p>Effective recognition at 1–5 m across 300 attempts; 44.0 % at 10–20 m, which sets a working search band of about five metres.</p></div>
+      <div class="row"><b>55.2 dB</b><p>Alarm level still clearly audible at 20 m, so sound finds a survivor when the camera cannot.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="team">
+  <div class="wrap">
+    <p class="num">04 — The team</p>
+    <h2>Five people, one machine.</h2>
+    <div class="team">
+      <div><b>Andy Yoshizawa</b><span>Chief Executive Officer</span><p>Direction, the pitch, the submission.</p></div>
+      <div><b>Zayan Zhou</b><span>Chief Financial Officer</span><p>Unit economics and the five-year model.</p></div>
+      <div><b>Bella Huang</b><span>Chief Technology Officer</span><p>Legs, firmware and sensing.</p></div>
+      <div><b>Macario Feng</b><span>Chief Operating Officer</span><p>Build, test rigs, schedule.</p></div>
+      <div><b>Selina Zhang</b><span>Chief Marketing Officer</span><p>Market research, website, outreach.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap two">
+    <div>
+      <p class="num">05 — Contact</p>
+      <h2>Ask us about the geometry, the control loop, or the test data.</h2>
+    </div>
+    <div>
+      <p class="body">
+        RubbleRun is a student entry to the Conrad Challenge 2026–27. The
+        production robot is autonomous; the prototype shown here is an
+        operator-driven testbed.
+      </p>
+      <p class="body"><a href="index.html">Main site →</a></p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    © 2026 RubbleRun · Alternative editorial layout · <a href="index.html">back to the main site</a>
+  </div>
+</footer>
+
+</body>
+</html>
