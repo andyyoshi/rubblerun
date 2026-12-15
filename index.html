@@ -1242,13 +1242,16 @@ body>#robot.band{padding-block:clamp(38px,6svh,85px) clamp(74px,8vw,140px)}
 .shots .a{grid-column:span 7;aspect-ratio:4/3}
 .shots .b{grid-column:span 5;aspect-ratio:4/3}
 .shots .c,.shots .d,.shots .e{grid-column:span 4;aspect-ratio:4/3}
+.shots .f{grid-column:span 4;aspect-ratio:2/3}
+.shots .g{grid-column:span 8;aspect-ratio:4/3}
 @media (max-width:1000px){
   .shots .a,.shots .b{grid-column:span 12}
   .shots .c,.shots .d{grid-column:span 6}
-  .shots .e{grid-column:span 12}
+  .shots .e,.shots .f{grid-column:span 6}
+  .shots .g{grid-column:span 12}
 }
 @media (max-width:560px){
-  .shots .c,.shots .d,.shots .e{grid-column:span 12}
+  .shots .c,.shots .d,.shots .e,.shots .f,.shots .g{grid-column:span 12}
 }
 .fund{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px;margin-top:clamp(30px,3.6vw,52px)}
 .fund .card h3{color:var(--or)}
@@ -1520,14 +1523,16 @@ body>#robot.band{padding-block:clamp(38px,6svh,85px) clamp(74px,8vw,140px)}
 </section>
 <section class="band" id="build">
   <div class="in">
-    <h2>The build, unretouched.</h2>
-    <p class="lede">Printed frame, machined chassis plate, eight bus servos on the legs and four independent wheel motors. These are photographs of the working prototype, not renders.</p>
+    <h2>The prototype.</h2>
+    <p class="lede">Printed frame, machined chassis plate, eight bus servos on the legs and four independent wheel motors. Photographed on the workbench.</p>
     <div class="shots">
       <figure class="a"><img src="img/three-quarter.jpg" alt="Three-quarter view of the whole prototype" loading="lazy"><figcaption>Three-quarter view</figcaption></figure>
       <figure class="b"><img src="img/above.jpg" alt="High three-quarter view of the whole prototype" loading="lazy"><figcaption>From above</figcaption></figure>
       <figure class="c"><img src="img/side.jpg" alt="Side view of the whole prototype" loading="lazy"><figcaption>Side, at rest</figcaption></figure>
       <figure class="d"><img src="img/side-low.jpg" alt="Low side view with the legs extended" loading="lazy"><figcaption>Legs extended</figcaption></figure>
       <figure class="e"><img src="img/above-left.jpg" alt="Three-quarter view from the left" loading="lazy"><figcaption>Electronics bay</figcaption></figure>
+      <figure class="f"><img src="img/leg-detail.jpg" alt="Close-up of one five-link leg and its wheel" loading="lazy"><figcaption>Close-up: one leg, two cranks, one wheel</figcaption></figure>
+      <figure class="g"><img src="img/hero-3q.jpg" alt="Front three-quarter view of the whole prototype" loading="lazy"><figcaption>Front three-quarter</figcaption></figure>
     </div>
   </div>
 </section>
