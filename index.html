@@ -1446,16 +1446,9 @@ body>#robot.band{padding-block:clamp(38px,6svh,85px) clamp(74px,8vw,140px)}
 <div class="tuneLab">
 <label for="tilt">Ground slope <span id="tiltV">8°</span></label>
 <input id="tilt" type="range" min="-14" max="14" value="8" step="0.1">
-<div aria-hidden="true"><span>−14°</span><span>0°</span><span>14°</span></div>
+
 </div>
-<div class="toolLab">
-<b>Front module</b>
-<div class="seg" id="mod" role="group" aria-label="Front module">
-<button type="button" aria-pressed="true" data-v="pod"><svg aria-hidden="true" viewBox="0 0 36 30"><rect x="4" y="5" width="28" height="21" rx="3"/><path d="M10 5v21M26 5v21M14 5V3h8v2M18 10q-8 10 0 11q8-1 0-11Z"/></svg>Supply pod</button>
-<button type="button" aria-pressed="false" data-v="cam"><svg aria-hidden="true" viewBox="0 0 36 30"><rect x="8" y="3" width="20" height="13" rx="3"/><circle cx="21" cy="9.5" r="3.5"/><path d="M12 8h1m3 8v10m4-10v10M11 27h14"/></svg>Camera pole</button>
-<button type="button" aria-pressed="false" data-v="mic"><svg aria-hidden="true" viewBox="0 0 36 30"><rect x="4" y="7" width="16" height="17" rx="3"/><path d="M9 12v7m6-7v7m9-10q6 6 0 13m4-17q10 10 0 21"/></svg>Listening sensor</button>
-</div>
-</div>
+
 </div>
 <div class="demoLeft" id="sizeView" hidden>
 <svg viewBox="0 0 660 350" aria-hidden="true" class="study">
@@ -1517,7 +1510,7 @@ body>#robot.band{padding-block:clamp(38px,6svh,85px) clamp(74px,8vw,140px)}
 <div class="card"><svg aria-hidden="true" viewBox="0 0 32 32"><path d="M10 6h12M7 7l-4 9 11 10M25 7l4 9-11 10M4 16h2m20 0h2"/><circle cx="8" cy="6" r="2.5"/><circle cx="24" cy="6" r="2.5"/><circle cx="16" cy="26" r="3"/></svg><h3>Five-bar legs</h3><p>Two servos move together to raise or lower a wheel. Offset their motion and the wheel swings around an obstacle. The symmetric linkage keeps the wheel centered so it can pass close to walls.</p></div>
 <div class="card"><svg aria-hidden="true" viewBox="0 0 32 32"><circle cx="16" cy="16" r="13"/><path d="M3 16h9l4 4 4-4h9M16 3v5m0 16v5M5 23l5-3m12-8 5-3"/></svg><h3>Active balancing</h3><p>An <button type="button" class="term" data-tip="Inertial measurement unit|A sensor that measures motion and rotation so the robot can estimate its tilt." aria-label="IMU. Inertial measurement unit. A sensor that measures motion and rotation so the robot can estimate its tilt.">IMU</button> tracks tilt. The robot uses inverse kinematics to set the servo angles for each wheel height. Four <button type="button" class="term" data-tip="Proportional, integral, derivative|A control loop that corrects for the current error, accumulated error and how fast the error changes." aria-label="PID. Proportional, integral, derivative. A control loop that corrects for the current error, accumulated error and how fast the error changes.">PID</button> loops adjust heading, roll, leg length and leg angle every 35 milliseconds.</p></div>
 <div class="card"><svg aria-hidden="true" viewBox="0 0 32 32"><path d="M4 11V5h7m10 0h7v6m0 10v6h-7m-10 0H4v-6M3 16Q16 1 29 16Q16 31 3 16Z"/><circle cx="16" cy="16" r="4"/></svg><h3>Offline detection</h3><p>The onboard K210 chip scans the ESP32-CAM video for people even when the local network goes down. The same camera provides the operator’s view.</p></div>
-<div class="card"><svg aria-hidden="true" viewBox="0 0 32 32"><path d="M4 10h8v12H4zM20 10h8v12h-8zM12 14h4m-4 4h4M7 6h17l-3-3M25 26H8l3 3"/></svg><h3>Swappable modules</h3><p>Fit a supply pod to carry water, raise a camera above the debris or use a listening sensor to pick up tapping and calls for help.</p></div>
+
 <div class="card"><svg aria-hidden="true" viewBox="0 0 32 32"><path d="M16 3 5 7v9q0 8 11 13 11-5 11-13V7Z"/><path d="M8 16h5l2-5 3 10 2-5h4"/></svg><h3>Independent drives</h3><p>Leg servos use a serial bus and wheel drives use CAN. If one bus fails, the other can keep working. If one leg jams, the robot is designed to drive out on three.</p></div>
 <div class="card"><svg aria-hidden="true" viewBox="0 0 32 32"><path d="M27 5a8 8 0 0 1-10 11L7 27a3 3 0 0 1-4-4l11-10A8 8 0 0 1 24 3l-6 6 3 2Z"/><circle cx="6" cy="24" r="1"/></svg><h3>Field repairs</h3><p>Off-the-shelf parts keep the materials cost near $250. The design lets the team rebuild a damaged robot within 72 hours.</p></div>
 </div><div class="termSources">Technical references &nbsp; <a href="https://www.analog.com/en/products/adis16475.html" target="_blank" rel="noopener">IMU · Analog Devices</a><a href="https://docs.wpilib.org/en/latest/docs/software/advanced-controls/introduction/introduction-to-pid.html" target="_blank" rel="noopener">PID · WPILib</a><a href="https://www.iec.ch/taxonomy/term/914" target="_blank" rel="noopener">IP ratings · IEC</a></div></div></details>
@@ -1634,7 +1627,7 @@ body>#robot.band{padding-block:clamp(38px,6svh,85px) clamp(74px,8vw,140px)}
 </div>
 <h3 class="sec">Roadmap: each round is a bigger step, tied to what it buys</h3>
 <div class="ladder">
-<div class="rung now"><div class="rise"></div><span class="when">Now</span><h3>Prototype</h3><ul><li>Five-bar wheel-leg prototype</li><li>Onboard detection</li><li>Swappable front modules</li></ul></div>
+<div class="rung now"><div class="rise"></div><span class="when">Now</span><h3>Prototype</h3><ul><li>Five-bar wheel-leg prototype</li><li>Onboard detection</li></ul></div>
 <div class="rung" style="--v:4.2"><div class="rise"><span class="amt">$210K</span><i class="blk" data-tip="$210,000|Pre-seed round, raising now"></i></div><span class="when">Pre-seed, raising now</span><h3>Prove it</h3><ul><li>Build 8 prototypes</li><li>Pass <button type="button" class="term" data-tip="Dust and water protection|Dust-tight and resistant to temporary immersion under test conditions. This is a design goal. RubbleRun has yet to pass this test." aria-label="IP67. Dust and water protection. Dust-tight and resistant to temporary immersion under test conditions. This is a design goal. RubbleRun has yet to pass this test.">IP67</button> testing</li><li>Trials with 3 rescue teams</li><li>File 3 utility patents</li></ul></div>
 <div class="rung plan" style="--v:16"><div class="rise"><span class="amt">$800K</span><i class="blk" data-tip="$800,000|Seed round, planned for Year 1"></i></div><span class="when">Year 1, seed</span><h3>Pilot</h3><ul><li>200-unit pilot batch</li><li>CE and FCC certification</li><li>Provincial procurement catalogs</li></ul></div>
 <div class="rung plan" style="--v:100"><div class="rise"><span class="amt">$5M</span><i class="blk" data-tip="$5,000,000|Series A, planned for Year 3"></i></div><span class="when">Year 3, Series A</span><h3>Scale</h3><ul><li>Automated production</li><li>Launch the data platform</li><li>Grow export sales</li></ul></div>
@@ -1654,7 +1647,7 @@ body>#robot.band{padding-block:clamp(38px,6svh,85px) clamp(74px,8vw,140px)}
     <p class="lede">The financial model runs five years on a company-recognised basis: hardware settles at 30 percent of retail, so a distributor margin of about 70 percent is already deducted before revenue is booked.</p>
     <div class="fund">
       <div class="card"><p class="amt">¥6.5M</p><h3>Committed</h3><p>¥1.5M pre-seed plus ¥5M seed, covering ¥5.38M of planned spending across years one and two: tooling, ASTM testing, eight free placements and five hires.</p></div>
-      <div class="card"><p class="amt">$305</p><h3>Cost of goods</h3><p>Servos, ESP32-CAM, K210, battery, printed parts, PCB, delivery pod and assembly. Low enough that a lost unit costs less than a day of a rescue team's time.</p></div>
+      <div class="card"><p class="amt">$305</p><h3>Cost of goods</h3><p>Servos, ESP32-CAM, K210, battery, printed parts, PCB and assembly. Low enough that a lost unit costs less than a day of a rescue team's time.</p></div>
       <div class="card"><p class="amt">$4,500</p><h3>Unit price</h3><p>About a quarter of a Throwbot 2 and one seventh of a domestic tender unit, so one buyer can afford four robots and lose one without stopping the search.</p></div>
     </div>
     <span class="note">Basis: company-recognised revenue at 30 percent of retail. Net profit stays negative to year five in the conservative case; the levers are the settlement ratio, consumable repeat and licensing.</span>
@@ -1743,7 +1736,7 @@ body>#robot.band{padding-block:clamp(38px,6svh,85px) clamp(74px,8vw,140px)}
 <svg viewBox="0 0 120 64" aria-hidden="true"><rect x="14" y="18" width="70" height="20" rx="5" fill="#0f1113" stroke="#f3f2ee" stroke-width="2"/><rect x="20" y="23" width="30" height="4" rx="2" fill="#ff6a13"/><rect x="84" y="12" width="20" height="26" rx="4" fill="#ff6a13"/><path d="M26 38l-7 10M72 38l7 10" stroke="#f3f2ee" stroke-width="4" stroke-linecap="round"/><circle cx="18" cy="52" r="9" fill="#0f1113" stroke="#f3f2ee" stroke-width="4"/><circle cx="80" cy="52" r="9" fill="#0f1113" stroke="#f3f2ee" stroke-width="4"/></svg>
 <h3>RubbleRun Hero</h3>
 <span class="pr"><rr-value>$4,500</rr-value> <span class="tag">target</span></span>
-<p>Standard unit with supply pod.</p>
+<p>Standard unit.</p>
 </div>
 <div class="unit">
 <svg viewBox="0 0 120 64" aria-hidden="true"><rect x="14" y="18" width="70" height="20" rx="5" fill="#0f1113" stroke="#f3f2ee" stroke-width="3"/><rect x="20" y="23" width="30" height="4" rx="2" fill="#ff6a13"/><rect x="84" y="12" width="20" height="26" rx="4" fill="#ff6a13" stroke="#f3f2ee" stroke-width="3"/><path d="M26 38l-7 10M72 38l7 10" stroke="#f3f2ee" stroke-width="4" stroke-linecap="round"/><circle cx="18" cy="52" r="9" fill="#0f1113" stroke="#f3f2ee" stroke-width="4"/><circle cx="80" cy="52" r="9" fill="#0f1113" stroke="#f3f2ee" stroke-width="4"/></svg>
@@ -1803,8 +1796,7 @@ body>#robot.band{padding-block:clamp(38px,6svh,85px) clamp(74px,8vw,140px)}
 <div class="pq"><div class="chips"><label class="chip"><input type="radio" name="product" value="Hero" checked><span>Hero</span></label><label class="chip"><input type="radio" name="product" value="Pro"><span>Pro</span></label></div>
 <label class="vh" for="fQty">Number of units, 1 to 200</label><input id="fQty" name="qty" type="number" min="1" max="200" step="1" inputmode="numeric" placeholder="Units" aria-describedby="e-qty"></div>
 <p class="err" id="e-qty"></p></fieldset>
-<fieldset class="f" data-f="modules"><legend>Front modules wanted<span class="opt">optional</span></legend>
-<div class="chips"><label class="chip box"><input type="checkbox" name="modules" value="Supply pod"><span>Supply pod</span></label><label class="chip box"><input type="checkbox" name="modules" value="Camera pole"><span>Camera pole</span></label><label class="chip box"><input type="checkbox" name="modules" value="Listening sensor"><span>Listening sensor</span></label></div></fieldset>
+
 <div class="f" data-f="timeline"><label for="fTime">Preferred timeline</label><select id="fTime" name="timeline" aria-describedby="e-timeline"><option value="">Choose one</option></select><p class="err" id="e-timeline"></p></div>
 <div class="f w" data-f="message"><label for="fMsg">Message<span class="opt">optional</span></label><textarea id="fMsg" name="message" maxlength="2000" rows="4"></textarea></div>
 <div class="f w" data-f="consent"><label class="agree" for="fOk"><input id="fOk" name="consent" type="checkbox" aria-describedby="e-consent"><span>I agree that the RubbleRun team may contact me about this request.</span></label><p class="err" id="e-consent"></p></div>
@@ -1981,7 +1973,7 @@ $('cmp').innerHTML=tools.map(t=>`<tr class="${t.us?'us':''}"><td><strong>${t.n}<
 $('fleet').innerHTML=RR_ICON.repeat(4);
 
 /* interactive model */
-const st={e:105,t:8,lv:1,m:'pod'};
+const st={e:105,t:8,lv:1};
 const R=39,HALF=115,D=22,L1=62,L2=112,CX=320,GY=322;
 const svg=$('bot');
 const P=(x,y)=>x.toFixed(1)+' '+y.toFixed(1);
@@ -2087,14 +2079,7 @@ const seg=(id,fn)=>$(id).addEventListener('click',e=>{const b=e.target.closest('
   transform('rampLab',CX,GY,st.t);transform('handleLab',CX+handleX,GY+handleX*Math.tan(theta));
   transform('labChassis',x,y,deg);transform('waterlevel',-44,-84,-deg);
   transform('tape',-travel*R*stepAngle%40,0);
-  if(switched!==st.m){
-   labParts.labModule.innerHTML=mods[st.m];
-   if(switched&&!resting.matches){
-    labParts.labModule.getAnimations().forEach(a=>a.cancel());
-    labParts.labModule.animate([{opacity:0,transform:'translate(0,'+(st.m==='cam'?22:-12)+'px)'},{opacity:1,transform:'none'}],{duration:370,easing:'cubic-bezier(.18,.77,.16,1)'});
-   }
-   switched=st.m;
-  }
+  
   attr($('planeLab'),'transform','rotate('+deg+' 24 24)');
   for(const [id,extension] of [['rearBar',rear],['frontBar',front]]){
    const height=5+(extension-55)*.31;
@@ -2175,10 +2160,10 @@ const seg=(id,fn)=>$(id).addEventListener('click',e=>{const b=e.target.closest('
  travelControl.oninput=()=>{target.e=+travelControl.value;controls();queue()};
  slopeControl.oninput=()=>{target.t=+slopeControl.value;stop(true);controls();queue()};
  switcher.onclick=()=>{target.lv=1-target.lv;controls();queue()};
- seg('mod',v=>{st.m=v;queue()});
+ 
  $('resetDrive').onclick=()=>{
   Object.assign(target,{e:105,t:8,lv:1});st.roll=0;
-  stop(true);controls();$('mod').querySelector('[data-v="pod"]').click();queue();
+  stop(true);controls();queue();
  };
  function heightAt(e){return new DOMPoint(e.clientX,e.clientY).matrixTransform(svg.getScreenCTM().inverse()).y-GY}
  const handle=labParts.handleLab;
@@ -2673,7 +2658,7 @@ $('cUse').addEventListener('click',()=>{
 function read(){
   const d=new FormData(F),g=k=>String(d.get(k)||'').trim();
   return {type:g('type'),org:g('org'),orgType:g('orgType'),country:g('country'),name:g('name'),email:g('email'),phone:g('phone'),
-    product:g('product'),qty:g('qty'),modules:d.getAll('modules').map(String),timeline:g('timeline'),message:g('message'),consent:d.get('consent')!=null};
+    product:g('product'),qty:g('qty'),timeline:g('timeline'),message:g('message'),consent:d.get('consent')!=null};
 }
 const RULES={
   type:d=>d.type?'':'Choose what you are asking for.',
@@ -2724,7 +2709,7 @@ const asText=q=>[
   'Request type: '+q.type,'Organization: '+q.org+' ('+q.orgType+')','Country and region: '+q.country,
   'Contact: '+q.name,'Email: '+q.email,q.phone?'Phone: '+q.phone:null,
   q.qty?'Product and quantity: '+q.qty+' x RubbleRun '+q.product:null,
-  q.modules.length?'Front modules: '+q.modules.join(', '):null,
+ 
   'Preferred timeline: '+q.timeline,q.message?'Message: '+q.message:null,'',
   'I agree that the RubbleRun team may contact me about this request.','Prepared '+new Date(q.createdAt).toUTCString()
 ].filter(x=>x!=null).join('\n');
@@ -2741,7 +2726,7 @@ function finish(q,saved){
   $('doneText').value=lastText;
   const s=$('doneSum');s.textContent='';
   [['Request',q.type],['Organization',q.org+', '+q.orgType],['Country and region',q.country],['Contact',q.name+', '+q.email+(q.phone?', '+q.phone:'')],
-   ['Units',q.qty?q.qty+' x RubbleRun '+q.product:'Not given'],['Front modules',q.modules.join(', ')||'None chosen'],['Timeline',q.timeline],['Message',q.message||'None']]
+   ['Units',q.qty?q.qty+' x RubbleRun '+q.product:'Not given'],['Timeline',q.timeline],['Message',q.message||'None']]
    .forEach(([k,v])=>s.append(el('dt','',k),el('dd','',v)));
   $('doneCopy').className=saved?'btn':'btn p';$('doneAgain').className=saved?'btn p':'btn';
   $('doneCopied').textContent='';
@@ -2754,7 +2739,7 @@ F.addEventListener('submit',async e=>{
   if(bad.length){const w=F.querySelector(`[data-f="${bad[0]}"]`);(w.querySelector('input,select')||w).focus();return}
   const btn=$('fSend');btn.disabled=true;btn.textContent='Sending';
   const q={ref:newRef(),type:d.type,org:d.org,orgType:d.orgType,country:d.country,name:d.name,email:d.email,phone:d.phone,
-    product:d.qty?d.product:'',qty:d.qty?Number(d.qty):0,modules:d.modules,timeline:d.timeline,message:d.message,consent:true,createdAt:new Date().toISOString()};
+    product:d.qty?d.product:'',qty:d.qty?Number(d.qty):0,timeline:d.timeline,message:d.message,consent:true,createdAt:new Date().toISOString()};
   const saved=await save(q);
   btn.disabled=false;btn.textContent=window.claude?'Send request':'Prepare request';
   finish(q,saved);
@@ -2824,7 +2809,7 @@ $('doneCopy').addEventListener('click',async()=>{
       r.org.textContent=str(q.org)||'Unnamed organization';
       r.sub.textContent=[str(q.orgType),str(q.country)].filter(Boolean).join(' · ');
       const mods=Array.isArray(q.modules)?q.modules.map(str).filter(Boolean).join(', '):'';
-      r.ask.textContent=[str(q.type),q.qty?str(q.qty)+' x '+str(q.product):'',mods,str(q.timeline)].filter(Boolean).join(' · ');
+      r.ask.textContent=[str(q.type),q.qty?str(q.qty)+' x '+str(q.product):'',str(q.timeline)].filter(Boolean).join(' · ');
       r.who.textContent=[str(q.name),str(q.email),str(q.phone)].filter(Boolean).join(' · ');
       r.msg.textContent=str(q.message);r.msg.hidden=!str(q.message);
       if(!busy.has(k)&&document.activeElement!==r.sel){r.sel.value=stat.get(k)||'New';r.sel.dataset.s=r.sel.value}
