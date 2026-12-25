@@ -1383,7 +1383,7 @@ body>#robot.band{padding-block:clamp(38px,6svh,85px) clamp(74px,8vw,140px)}
 </svg></div>
 <div id="slogan">An autonomous wheel-leg rescue scout.</div>
 <a class="follow" href="#mission"><span><svg aria-hidden="true"><use href="#arrow"/></svg></span>Scroll to explore</a>
-<div class="beat" id="clearance"><h2>10 cm</h2><p>A survivor can be just meters away. RubbleRun is designed to fold its legs and slip through a gap this narrow.</p></div>
+<div class="beat" id="clearance"><h2>20 cm</h2><p>A survivor can be just meters away. RubbleRun is designed to fold its legs and slip through a gap 20 cm high and 40 cm wide.</p></div>
 <div class="beat" id="climb"><h2>15 cm</h2><p>A broken slab becomes a step. The goal is to climb it while keeping the supplies level.</p></div>
 <div class="beat" id="supply"><h2>3 kg</h2><p>Onboard vision helps find survivors offline. The scout is designed to carry water, a tourniquet or a radio.</p></div>
 <div id="spill"></div>
@@ -1395,7 +1395,7 @@ body>#robot.band{padding-block:clamp(38px,6svh,85px) clamp(74px,8vw,140px)}
 <section id="specs" class="stats" aria-label="Key specifications">
 <div class="band"><div class="in">
 <div class="stat"><b>3.6 kg</b><span>Robot weight</span></div>
-<div class="stat"><b>10 cm</b><span>Gap target</span></div>
+<div class="stat"><b>20 cm</b><span>Gap height</span></div>
 <div class="stat"><b>15 cm</b><span>Climb target</span></div>
 <div class="stat"><b>3 kg</b><span>Payload target</span></div>
 </div></div>
@@ -1451,7 +1451,7 @@ body>#robot.band{padding-block:clamp(38px,6svh,85px) clamp(74px,8vw,140px)}
 
 </div>
 <div class="demoLeft" id="sizeView" hidden>
-<svg viewBox="0 0 660 350" aria-hidden="true" class="study">
+<svg viewBox="0 -50 660 400" aria-hidden="true" class="study">
 <defs>
  <g id="foldedScout">
   <g fill="none" stroke-linecap="round" stroke-linejoin="round">
@@ -1466,9 +1466,9 @@ body>#robot.band{padding-block:clamp(38px,6svh,85px) clamp(74px,8vw,140px)}
  <linearGradient id="cardInk" x2="1" y2="1"><stop stop-color="#e1e3e4"/><stop offset="1" stop-color="#8d979e"/></linearGradient>
 </defs>
 <path d="M0 298H660" stroke="#92999d"/>
-<path d="M50 144H648" stroke="#ff8238" stroke-dasharray="6 6" stroke-width="2"/>
-<path d="M56 144H34v154h22" fill="none" stroke="#ff8238" stroke-width="2"/>
-<text x="56" y="121" fill="#ff8946" font-weight="650" font-size="23">10 cm gap</text>
+<path d="M50 -10H648" stroke="#ff8238" stroke-dasharray="6 6" stroke-width="2"/>
+<path d="M56 -10H34v308h22" fill="none" stroke="#ff8238" stroke-width="2"/>
+<text x="56" y="-33" fill="#ff8946" font-weight="650" font-size="23">20 cm gap</text>
 <use href="#foldedScout" transform="translate(257 298)"/>
 <g id="sizeProps" transform="translate(543 298)">
  <g data-item="idcard"><rect x="-41.56" y="-131.78" width="83.12" height="131.78" rx="6" fill="url(#cardInk)"/><rect x="-17" y="-106" width="34" height="25" rx="5" fill="#bf9658"/><path d="M-6-106v25M6-106v25M-17-94H17" stroke="#836736"/><path d="M-28-13V-53M-20-13V-40" stroke="#677177" stroke-width="4"/><circle cx="24" cy="-22" r="10" fill="#435159"/><circle cx="24" cy="-34" r="10" fill="#586971"/></g>
@@ -1479,7 +1479,7 @@ body>#robot.band{padding-block:clamp(38px,6svh,85px) clamp(74px,8vw,140px)}
 <p id="sizeResult" aria-live="polite"></p>
 </div>
 <div class="ctrl studyControls" id="sizeTools" hidden>
-<div><h3>How small is 10 cm?</h3><p>Compare the target gap height with an everyday object standing on end.</p></div>
+<div><h3>How tall is 20 cm?</h3><p>Compare the target gap height with an everyday object standing on end.</p></div>
 <div class="objectList" id="objectList" role="group" aria-label="Reference object">
 <button data-v="idcard" aria-pressed="true">Bank card<span>8.56 cm</span></button>
 <button data-v="ruler" aria-pressed="false">Short ruler<span>15 cm</span></button>
@@ -1537,7 +1537,7 @@ body>#robot.band{padding-block:clamp(38px,6svh,85px) clamp(74px,8vw,140px)}
 <h2>The survivor is close. The gap is the problem.</h2>
 <div class="two">
 <div>
-<p class="lede">After a building collapses, a survivor can be just a few meters from rescuers and still be out of reach. Between them is rubble, with gaps sometimes only 10 cm high. Too narrow for a person. Too unstable to dig through fast. The survivor is somewhere inside that gap.</p>
+<p class="lede">After a building collapses, a survivor can be just a few meters from rescuers and still be out of reach. Between them is rubble, with gaps sometimes only 20 cm high. Too narrow for a person. Too unstable to dig through fast. The survivor is somewhere inside that gap.</p>
 <p>Earthquakes are not rare. The USGS catalog recorded 18,305 earthquakes of magnitude 4.0 or higher in 2025 alone, and the yearly count has stayed between 14,000 and 18,000 for the past decade. The ASTM E2801 standard describes the voids inside a collapse as spaces below 0.6 m, some only 10 cm high.</p>
 <p>Every tool rescuers have today solves part of the problem. Search dogs take years to train. Drones cannot fly inside. Tracked robots are too bulky. Throwable cameras can only watch. Legged robots like <button type="button" class="term" data-tip="Boston Dynamics Spot|A four-legged robot. This project uses a 33.8 kg weight and a $74,500 base price for comparison." aria-label="Spot. Boston Dynamics Spot. A four-legged robot. This project uses a 33.8 kg weight and a $74,500 base price for comparison.">Spot</button> climb well, but at around $74,500 they are too precious to send where they might not come back.</p>
 <p>So rescuers face a painful trade: send a person into a dangerous void, or spend precious time clearing debris while a survivor waits. We started RubbleRun to remove that trade.</p>
@@ -1554,7 +1554,7 @@ body>#robot.band{padding-block:clamp(38px,6svh,85px) clamp(74px,8vw,140px)}
 </div>
 <details class="extraInfo"><summary>The size of the gap and earthquake data</summary><div class="moreBody"><div class="figs">
 <figure class="fig">
-<h3>RubbleRun is designed for a 10 cm gap. Legged robots need 45 to 60 cm.</h3>
+<h3>RubbleRun is designed for a 20 cm gap. Legged robots need 45 to 60 cm.</h3>
 <p class="sub">Move the slider to compare the available space with each robot’s dimensions.</p>
 <div class="plot" id="gGap"></div>
 <p class="src">Sources: ASTM E2801; manufacturer dimensions in our competitor research (November 2026). The dashed outline is a design target, not yet tested. RubbleRun uses gap height, Unitree and Spot use body width, and ANYmal uses required clearance. This is a size comparison, not a field test.</p>
@@ -1958,7 +1958,7 @@ const RR_ICON=`<svg viewBox="0 0 60 40" aria-hidden="true"><rect x="6" y="8" wid
 let s=7;const rnd=()=>(s=s*16807%2147483647)/2147483647;
 /* comparison data: the same 8 tools feed the table, the jobs grid and the weight bars */
 const tools=[
-{n:'RubbleRun',k:'rr',us:1,g:'Yes, 10 cm gaps',f:'Yes, onboard',d:'Yes, 3 kg',w:3.6,c:'15 cm',p:'4,500 target'},
+{n:'RubbleRun',k:'rr',us:1,g:'Yes, 20 cm gaps',f:'Yes, onboard',d:'Yes, 3 kg',w:3.6,c:'15 cm',p:'4,500 target'},
 {n:'Throwbot 2',k:'throw',g:'Yes',f:'Partly',d:'No',w:0.6,c:'5 cm',p:'Not published'},
 {n:'FirstLook 110',k:'track',g:'Yes',f:'Partly',d:'No',w:3.0,c:'17.8 cm',p:'Est. tens of thousands'},
 {n:'Thermal drone (DJI Matrice 4T)',k:'drone',g:'No, cannot fly inside',f:'Yes, from above',d:'No',w:1.2,c:'Flies',p:'7,299'},
@@ -2219,7 +2219,7 @@ function hbars(el,rows,max){
 
 /* 1. how small a gap each tool needs */
 /* Opening width comparison, all lengths taken from the team's original chart. */
-const clearance=[['RubbleRun',10,'rr'],['Unitree B2',45,'quad'],['Spot',50,'quad'],['ANYmal D',60,'quad']];
+const clearance=[['RubbleRun',20,'rr'],['Unitree B2',45,'quad'],['Spot',50,'quad'],['ANYmal D',60,'quad']];
 $('gGap').innerHTML=`<div class="gapScene"><span class="gapEdge"></span>${clearance.map(([n,v,icon],i)=>`<div class="gapItem" style="--need:${v/65*100}%"><span>${v} cm</span><svg viewBox="0 0 40 24" aria-hidden="true"><use href="#i-${icon}"/></svg><b>${n}</b></div>`).join('')}</div><label for="gapRange" class="flbl">Opening size <span id="widthNow"></span></label><input type="range" min="5" max="65" step="1" id="gapRange" value="30"><p id="fitCount" aria-live="polite"></p>`;
 function testGap(){
  const width=+$('gapRange').value;
@@ -2439,7 +2439,7 @@ fleetGrid.innerHTML=Array.from({length:20},(_,i)=>`<button type="button" aria-la
   });
   if(mode==='drive')requestAnimationFrame(()=>window.dispatchEvent(new Event('resize')));
  });
- const sizes={idcard:'The gap is 1.44 cm taller than a bank card.',ruler:'The gap reaches two thirds of the way up the ruler.',phone:'The phone stands 6 cm above the gap.'};
+ const sizes={idcard:'The gap is 11.4 cm taller than a bank card.',ruler:'The gap is 5 cm taller than the short ruler.',phone:'The gap is 4 cm taller than the phone.'};
  $('rulerMarks').setAttribute('d',Array.from({length:75},(_,i)=>'M-23 '+(-i*3.08)+'h'+(i%5?7:16)).join(''));
  function setProp(type){
   for(const g of $('sizeProps').children){
